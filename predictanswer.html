@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test the Algorithm</title>
+    <link rel="stylesheet" href="design.css">
+
+    <style>
+
+        /* -----------------------------------------
+           CHOICES
+        ----------------------------------------- */
+
+        .choice {
+            transition:
+                border-color 0.2s,
+                background 0.2s,
+                box-shadow 0.2s,
+                transform 0.2s;
+        }
+
+        .choice:hover {
+            transform: translateY(-4px);
+            border-color: #72d9f7;
+        }
+
+        .choice.selected {
+            border-color: #72d9f7;
+            background: rgba(77, 141, 255, 0.15);
+            box-shadow: 0 0 20px rgba(114, 217, 247, 0.12);
+        }
+
+
+        /* -----------------------------------------
+           FEEDBACK
+        ----------------------------------------- */
+
+        .choice-feedback {
+            margin-top: 28px;
+            padding: 25px;
+            border-left: 3px solid #72d9f7;
+            background: rgba(77, 141, 255, 0.08);
+            border-radius: 0 8px 8px 0;
+            line-height: 1.7;
+            animation: revealFeedback 0.5s ease;
+        }
+
+        @keyframes revealFeedback {
+
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        .choice-feedback .eyebrow {
+            color: #72d9f7;
+            margin-bottom: 12px;
+        }
+
+        .choice-feedback h3 {
+            margin-bottom: 12px;
+        }
+
+        .choice-feedback p {
+            color: #a8b4d4;
+        }
+
+
+        /* -----------------------------------------
+           SYSTEM INTERPRETATION
+        ----------------------------------------- */
+
+        .system-signal {
+            margin-top: 22px;
+            padding: 22px;
+            border: 1px solid #34446c;
+            background: rgba(13, 20, 43, 0.8);
+        }
+
+        .system-signal span {
+            display: block;
+            color: #9b83ff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .system-signal strong {
+            color: #f3f5ff;
+            font-family: "Redaction 50", Georgia, serif;
+            font-size: 21px;
+        }
+
+
+        /* -----------------------------------------
+           REFLECTION
+        ----------------------------------------- */
+
+        .reflection {
+            margin-top: 25px;
+            padding: 25px;
+            border: 1px solid rgba(174, 128, 255, 0.35);
+            background: rgba(116, 75, 170, 0.09);
+        }
+
+        .reflection h3 {
+            color: #9b83ff;
+            margin-bottom: 12px;
+        }
+
+        .reflection p {
+            color: #a8b4d4;
+            line-height: 1.8;
+        }
+
+
+        /* -----------------------------------------
+           MOBILE
+        ----------------------------------------- */
+
+        @media (max-width: 600px) {
+
+            .choice-feedback,
+            .system-signal,
+            .reflection {
+                padding: 18px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<header>
+    <a class="logo" href="main.html">THE PREDICTION EXPERIMENT</a>
+    <span class="page-name">Surprise the system</span>
+
+    <details class="menu">
+        <summary>☰ MENU</summary>
+        <nav>
+            <a href="main.html">Main</a>
+            <a href="prediction.html">Prediction</a>
+            <a href="advertisement.html">Advertisements</a>
+            <a href="datacycle.html">Data cycle</a>
+            <a href="predictanswer.html">Predict Answers</a>
+            <a href="benefits.html">Who benefits?</a>
+            <a href="report.html">Final report</a>
+        </nav>
+    </details>
+</header>
+
+
+<main>
+
+    <p class="eyebrow">08 / A small experiment</p>
+
+    <h1>CAN YOU<br>
+        <span class="purple">SURPRISE THE SYSTEM?</span>
+    </h1>
+
+    <p class="lead">
+        Algorithms use patterns from our previous activity to make
+        predictions about us. But does that mean they can always guess
+        what we'll do? Make a choice below and see how the system might
+        interpret it.
+    </p>
+
+
+    <!-- ---------------------------------------
+         THE QUESTION
+    ---------------------------------------- -->
+
+    <div class="panel" style="margin-top:28px;">
+
+        <p class="eyebrow">THE QUESTION / 01</p>
+
+        <h2>What would you rather do this weekend?</h2>
+
+        <p style="color:#a8b4d4; margin-top:10px;">
+            Just go with what you'd actually feel like doing.
+            There's no right or wrong answer.
+        </p>
+
+
+        <div class="choices">
+
+            <!-- OPTION A -->
+            <button
+                class="choice"
+                id="choiceA"
+                type="button"
+                onclick="pick('Stay home and watch something familiar', 'A')">
+
+                <span class="tag">OPTION A</span>
+
+                <h3 style="margin-top:12px;">Stay home</h3>
+
+                <p>Watch something familiar and take it easy.</p>
+
+            </button>
+
+
+            <!-- OPTION B -->
+            <button
+                class="choice"
+                id="choiceB"
+                type="button"
+                onclick="pick('Try an activity you have never done', 'B')">
+
+                <span class="tag">OPTION B</span>
+
+                <h3 style="margin-top:12px;">Try something new</h3>
+
+                <p>Go out and try an activity you've never done before.</p>
+
+            </button>
+
+        </div>
+
+
+        <!-- ---------------------------------------
+             SYSTEM RESPONSE
+        ---------------------------------------- -->
+
+        <div id="picked" style="display:none;">
+
+            <div class="choice-feedback">
+
+                <p class="eyebrow">YOUR RESPONSE / RECORDED</p>
+
+                <h3 id="selectedTitle"></h3>
+
+                <p id="selectedExplanation"></p>
+
+
+                <div class="system-signal">
+
+                    <span>HOW THE SYSTEM MIGHT READ THIS CHOICE</span>
+
+                    <strong id="systemInterpretation"></strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- ---------------------------------------
+                 REFLECTION
+            ---------------------------------------- -->
+
+            <div class="reflection">
+
+                <h3>CAN ONE CHOICE REALLY DEFINE YOU?</h3>
+
+                <p>
+                    Based on your answer, the system might put you into
+                    a category or assume you have a certain preference.
+                    But it doesn't know why you made that choice.
+
+                    Maybe you chose to stay home because you've had a
+                    tiring week. Maybe you chose something new because
+                    a friend invited you. Another day, you might choose
+                    the complete opposite.
+
+                    The system only sees the answer. It doesn't see
+                    everything happening behind it. And that's a pretty
+                    big difference.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ---------------------------------------
+         FINAL MESSAGE
+    ---------------------------------------- -->
+
+    <section class="panel" style="margin-top:35px;">
+
+        <p class="eyebrow">A QUESTION TO CONSIDER</p>
+
+        <h2 class="purple">WHAT IF THE PREDICTION IS WRONG?</h2>
+
+        <p style="color:#a8b4d4; line-height:1.8;">
+            A prediction is only an estimation of what someone might
+            do. It doesn't mean the system actually knows what will
+            happen.
+
+            People change their minds, react to different situations
+            and make unexpected choices. Not everything about us can
+            be understood through the information we leave online.
+        </p>
+
+    </section>
+
+
+    <div class="actions">
+        <a class="btn alt" href="main.html">BACK TO MAIN</a>
+    </div>
+
+</main>
+
+
+<footer>
+    <span>THE PREDICTION EXPERIMENT</span>
+    <span>Tasha Pakita Kanzi | CART 211</span>
+</footer>
+
+
+<script>
+
+/*
+    This script handles the two choices on the page.
+    When someone selects an option, the pick function
+    highlights the button, displays an explanation of how
+    an algorithm might interpret the answer, and saves the
+    choice in localStorage. The last part checks whether a
+    choice was already saved, so the feedback can appear
+    again if the page is reopened.
+*/
+
+
+// --------------------------------------------------
+// 1. GET THE PAGE ELEMENTS
+// --------------------------------------------------
+
+const choiceA = document.getElementById("choiceA");
+
+const choiceB = document.getElementById("choiceB");
+
+const feedback = document.getElementById("picked");
+
+const selectedTitle = document.getElementById("selectedTitle");
+
+const selectedExplanation =
+    document.getElementById("selectedExplanation");
+
+const systemInterpretation =
+    document.getElementById("systemInterpretation");
+
+
+// --------------------------------------------------
+// 2. SAVE AND DISPLAY THE VISITOR'S CHOICE
+// --------------------------------------------------
+
+function pick(choice, option) {
+
+    // Remove the selected appearance from both buttons.
+
+    choiceA.classList.remove("selected");
+
+    choiceB.classList.remove("selected");
+
+
+    // Highlight the selected button.
+
+    if (option === "A") {
+
+        choiceA.classList.add("selected");
+
+    } else {
+
+        choiceB.classList.add("selected");
+
+    }
+
+
+    // Display the visitor's selection.
+
+    selectedTitle.textContent = "You chose: " + choice;
+
+
+    // Interpret the selected answer.
+
+    if (option === "A") {
+
+        selectedExplanation.textContent =
+            "Your choice has been saved. Based on this answer, " +
+            "a system might assume that you prefer familiar content, " +
+            "relaxing activities or staying in your comfort zone.";
+
+        systemInterpretation.textContent =
+            "Familiarity / Relaxation / Comfort";
+
+
+    } else {
+
+        selectedExplanation.textContent =
+            "Your choice has been saved. Based on this answer, " +
+            "a system might assume that you enjoy exploring, trying " +
+            "new things or discovering unfamiliar experiences.";
+
+        systemInterpretation.textContent =
+            "Exploration / Novelty / Discovery";
+
+    }
+
+
+    // Reveal the feedback.
+
+    feedback.style.display = "block";
+
+
+    // Save the choice for the final report.
+
+    localStorage.setItem("experimentTestChoice", choice);
+
+    localStorage.setItem("experimentTestOption", option);
+
+}
+
+
+// --------------------------------------------------
+// 3. RESTORE THE PREVIOUS CHOICE
+// --------------------------------------------------
+
+// If the visitor returns to this page,
+// display their previously recorded choice.
+
+const savedChoice =
+    localStorage.getItem("experimentTestChoice");
+
+const savedOption =
+    localStorage.getItem("experimentTestOption");
+
+
+if (savedChoice && savedOption) {
+
+    pick(savedChoice, savedOption);
+
+}
+
+</script>
+
+</body>
+</html>

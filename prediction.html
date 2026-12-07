@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction | The Prediction Experiment</title>
+    <link rel="stylesheet" href="design.css">
+</head>
+
+<body class="prediction-page">
+
+<!-- The header menu connects this page to the other sections of the experiment. -->
+<header>
+    <a class="logo" href="main.html">THE PREDICTION EXPERIMENT</a>
+    <span class="page-name">Prediction</span>
+
+    <details class="menu">
+        <summary>☰ MENU</summary>
+        <nav>
+            <a href="main.html">Main</a>
+            <a href="prediction.html">Prediction</a>
+            <a href="advertisement.html">Advertisements</a>
+            <a href="datacycle.html">Data cycle</a>
+            <a href="predictanswer.html">Predict Answers</a>
+            <a href="benefits.html">Who benefits?</a>
+            <a href="report.html">Final report</a>
+        </nav>
+    </details>
+</header>
+
+
+<main>
+
+    <!-- Introduction to the prediction activity. -->
+    <p class="eyebrow">05 / Prediction system</p>
+
+    <h1>
+        WHAT WILL YOU<br>
+        <span class="purple">DO NEXT?</span>
+    </h1>
+
+    <p class="lead">
+        Think about all the little things you do online.
+        What you watch, what you search for, and even what
+        catches your attention. Could those things give a
+        website an idea of what you might do next?
+    </p>
+
+
+    <!-- The main prediction area. Its text changes when a prediction is generated. -->
+    <div class="stage">
+
+        <span class="tag">SIMULATED PREDICTION</span>
+
+        <p class="bigword" id="predictionText">
+            LET'S SEE<br>
+            WHAT WE CAN GUESS.
+        </p>
+
+        <p id="predictionExplanation">
+            Based on your previous answers, the system will
+            try to guess some of your next actions.
+            Some predictions might sound familiar, while
+            others might be completely wrong.
+        </p>
+
+        <div class="actions" style="justify-content:center;">
+
+            <button id="generateButton" onclick="generatePrediction()">
+                GENERATE PREDICTION
+            </button>
+
+        </div>
+
+
+        <!-- This part only appears after a prediction has been generated. -->
+        <div id="responseArea" style="display:none;">
+
+            <p style="margin-top:25px;">
+                So, does this sound like something you would do?
+            </p>
+
+            <div class="actions" style="justify-content:center;">
+
+                <button onclick="reply('yes')">
+                    YES, THAT SOUNDS RIGHT
+                </button>
+
+                <button class="btn alt" onclick="reply('no')">
+                    NO, NOT REALLY
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- The response message appears here after one of the two buttons is clicked. -->
+        <p id="reply" style="margin-top:18px;"></p>
+
+    </div>
+
+
+    <div class="actions">
+        <a class="btn alt" href="main.html">BACK TO MAIN</a>
+    </div>
+
+</main>
+
+
+<footer>
+    <span>THE PREDICTION EXPERIMENT</span>
+    <span>Tasha Pakita Kanzi | CART 211</span>
+</footer>
+
+
+<script>
+
+/*
+    This script uses the answers from the questionnaire to create
+    predictions about what someone might do next. Each answer can
+    add a prediction to a list, and the list is shuffled so they
+    don't always appear in the same order. When the button is
+    clicked, one prediction is displayed and saved in localStorage.
+    The visitor can then agree or disagree with it, and that response
+    is saved too. Other pages in the experiment can use this
+    information to show what the system has recorded.
+*/
+
+
+// ================================================
+// 1. LOAD THE QUESTIONNAIRE ANSWERS
+// ================================================
+
+// Get the answers saved on the quiz page.
+// The try/catch prevents the script from breaking if the saved data is invalid.
+
+let savedAnswers = {};
+
+try {
+
+    savedAnswers =
+        JSON.parse(localStorage.getItem("experimentAnswers")) || {};
+
+} catch (error) {
+
+    savedAnswers = {};
+
+}
+
+
+// These two variables keep track of the predictions and which one comes next.
+let predictionList = [];
+
+let predictionIndex = 0;
+
+
+// ================================================
+// 2. CREATE PREDICTIONS FROM THE ANSWERS
+// ================================================
+
+function createPredictions() {
+
+    const predictions = [];
+
+
+    // --------------------------------------------
+    // ONLINE ACTIVITIES
+    // --------------------------------------------
+
+    // Each condition checks one questionnaire answer.
+    // If it matches, a related prediction is added to the list.
+
+    if (savedAnswers.onlineActivity === "Watching videos") {
+
+        predictions.push({
+
+            title: "YOU MAY WATCH ANOTHER VIDEO.",
+
+            reason:
+                "You might end up watching another video later today. Your feed could become filled with similar content, making it easier to keep watching."
+
+        });
+
+    }
+
+
+    if (savedAnswers.onlineActivity === "Social media") {
+
+        predictions.push({
+
+            title: "YOU MAY CHECK SOCIAL MEDIA AGAIN.",
+
+            reason:
+                "You may find yourself opening social media again later. New posts and notifications could be enough to bring you back."
+
+        });
+
+    }
+
+
+    if (savedAnswers.onlineActivity === "Gaming") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK FOR A NEW GAME.",
+
+            reason:
+                "You might discover another game that catches your attention. Your feed could start showing you new games, updates, or content related to the ones you already enjoy."
+
+        });
+
+    }
+
+
+    if (savedAnswers.onlineActivity === "Research and learning") {
+
+        predictions.push({
+
+            title: "YOU MAY SEARCH FOR SOMETHING NEW.",
+
+            reason:
+                "You may end up searching for something new to learn. One topic could lead to another, especially when related information keeps appearing in your search results."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // CONTENT PREFERENCES
+    // --------------------------------------------
+
+    if (savedAnswers.content === "Entertainment") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK FOR SOMETHING FUN TO WATCH.",
+
+            reason:
+                "You might spend some time looking for something fun to watch. Your feed could start filling up with videos, shows, and other entertainment you might enjoy."
+
+        });
+
+    }
+
+
+    if (savedAnswers.content === "Technology") {
+
+        predictions.push({
+
+            title: "YOU MAY CHECK OUT A NEW TECHNOLOGY PRODUCT.",
+
+            reason:
+                "You may come across a new device, app, or technology product that catches your attention. Similar products could start appearing in your recommendations."
+
+        });
+
+    }
+
+
+    if (savedAnswers.content === "Art and design") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK FOR VISUAL INSPIRATION.",
+
+            reason:
+                "You might find yourself looking through illustrations, creative projects, or design ideas. Your recommendations could become filled with more visual inspiration."
+
+        });
+
+    }
+
+
+    if (savedAnswers.content === "News and information") {
+
+        predictions.push({
+
+            title: "YOU MAY READ ANOTHER ARTICLE.",
+
+            reason:
+                "You may end up reading another article or looking into a recent story. More information about similar subjects could start appearing in your feed."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // DISCOVERING NEW CONTENT
+    // --------------------------------------------
+
+    if (savedAnswers.discovery === "Recommendations") {
+
+        predictions.push({
+
+            title: "YOU MAY CLICK ON A SUGGESTED POST.",
+
+            reason:
+                "You might come across a suggested post that makes you curious enough to click. It could be something you wouldn't have searched for yourself."
+
+        });
+
+    }
+
+
+    if (savedAnswers.discovery === "Exploring myself") {
+
+        predictions.push({
+
+            title: "YOU MAY END UP SOMEWHERE UNEXPECTED.",
+
+            reason:
+                "You may end up exploring a topic you weren't even looking for. One discovery could lead you somewhere completely unexpected."
+
+        });
+
+    }
+
+
+    if (savedAnswers.discovery === "Search engines") {
+
+        predictions.push({
+
+            title: "YOU MAY SEARCH FOR A RELATED TOPIC.",
+
+            reason:
+                "You might search for something related to a topic you've recently explored. A simple question could lead to several more searches."
+
+        });
+
+    }
+
+
+    if (savedAnswers.discovery === "Friends") {
+
+        predictions.push({
+
+            title: "YOU MAY CHECK OUT SOMETHING SOMEONE SHARED.",
+
+            reason:
+                "You may come across something interesting that a friend shared. It could lead you to discover a new account, video, or topic."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // WHAT YOU DO WITH INTERESTING CONTENT
+    // --------------------------------------------
+
+    if (savedAnswers.interestingContent === "Save it for later") {
+
+        predictions.push({
+
+            title: "YOU MAY RETURN TO SOMETHING YOU SAVED.",
+
+            reason:
+                "You might return to something you saved a while ago. Maybe you'll finally open that post, image, or video you wanted to look at later."
+
+        });
+
+    }
+
+
+    if (savedAnswers.interestingContent === "Look for more information") {
+
+        predictions.push({
+
+            title: "YOU MAY OPEN ANOTHER PAGE ABOUT IT.",
+
+            reason:
+                "You may open another page to find out more about something that caught your attention. One search could easily turn into several others."
+
+        });
+
+    }
+
+
+    if (savedAnswers.interestingContent === "Try it myself") {
+
+        predictions.push({
+
+            title: "YOU MAY TRY SOMETHING YOU JUST DISCOVERED.",
+
+            reason:
+                "You might come across a tutorial or activity that makes you want to try something yourself. Instead of just watching, you could actually give it a go."
+
+        });
+
+    }
+
+
+    if (savedAnswers.interestingContent === "Share it with someone") {
+
+        predictions.push({
+
+            title: "YOU MAY SHARE SOMETHING WITH A FRIEND.",
+
+            reason:
+                "You may find something interesting enough to share with a friend. It could be a video, an image, or something you think they would enjoy."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // CONTENT YOU CHOOSE TO WATCH
+    // --------------------------------------------
+
+    if (savedAnswers.watchChoice === "Something new") {
+
+        predictions.push({
+
+            title: "YOU MAY TRY SOMETHING YOU HAVE NEVER WATCHED.",
+
+            reason:
+                "You might give a completely unfamiliar video or show a chance. It could be something outside your usual interests that ends up catching your attention."
+
+        });
+
+    }
+
+
+    if (savedAnswers.watchChoice === "What I already like") {
+
+        predictions.push({
+
+            title: "YOU MAY GO BACK TO YOUR FAVOURITE CONTENT.",
+
+            reason:
+                "You may return to a familiar video, show, or topic. Sometimes it's simply easier to choose something you already know you enjoy."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // CLOTHING AND VISUAL PREFERENCES
+    // --------------------------------------------
+
+    if (savedAnswers.clothingChoice === "Based on colours and combinations") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK FOR OUTFIT INSPIRATION.",
+
+            reason:
+                "You might spend some time looking for outfit inspiration. Images with interesting colours and combinations could catch your eye."
+
+        });
+
+    }
+
+
+    if (savedAnswers.clothingChoice === "Based on my mood") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK FOR SOMETHING THAT MATCHES YOUR MOOD.",
+
+            reason:
+                "You may look for clothes or styles that match how you're feeling that day. Certain colours or outfits could suddenly seem more appealing."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // MUSIC AND IMAGINATION
+    // --------------------------------------------
+
+    if (savedAnswers.musicHabit === "Imagine scenes or stories") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK FOR SOMETHING THAT MATCHES A MOOD.",
+
+            reason:
+                "You might look for a video, image, or story that matches a particular mood. Something you hear could even inspire you to explore a completely different kind of content."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // FREE TIME
+    // --------------------------------------------
+
+    if (savedAnswers.freeAfternoon === "Going somewhere new") {
+
+        predictions.push({
+
+            title: "YOU MAY SEARCH FOR A NEW PLACE TO VISIT.",
+
+            reason:
+                "You may start looking for somewhere new to visit. A few searches could lead you to discover a place you hadn't considered before."
+
+        });
+
+    }
+
+
+    if (savedAnswers.freeAfternoon === "Playing something") {
+
+        predictions.push({
+
+            title: "YOU MAY SPEND YOUR FREE TIME PLAYING A GAME.",
+
+            reason:
+                "You might spend some of your free time playing a game. You could even end up looking for something new to try."
+
+        });
+
+    }
+
+
+    if (savedAnswers.freeAfternoon === "Exploring something online") {
+
+        predictions.push({
+
+            title: "YOU MAY GO DOWN ANOTHER INTERNET RABBIT HOLE.",
+
+            reason:
+                "You may start browsing one interesting thing after another. What begins as a quick search could turn into a much longer internet rabbit hole."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // CURIOSITY ABOUT OBJECTS
+    // --------------------------------------------
+
+    if (savedAnswers.objectCuriosity === "How it looks") {
+
+        predictions.push({
+
+            title: "YOU MAY STOP TO LOOK AT SOMETHING VISUALLY INTERESTING.",
+
+            reason:
+                "You might stop scrolling when an object or image catches your eye. Its appearance could make you curious enough to look at it more closely."
+
+        });
+
+    }
+
+
+    if (savedAnswers.objectCuriosity === "Its colours and details") {
+
+        predictions.push({
+
+            title: "YOU MAY NOTICE THE SMALL DETAILS.",
+
+            reason:
+                "You may find yourself looking through images or products with interesting colours and details. Something small could be enough to grab your attention."
+
+        });
+
+    }
+
+
+    if (savedAnswers.objectCuriosity === "Where it might have come from") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK UP THE STORY BEHIND SOMETHING.",
+
+            reason:
+                "You might search for the history behind an object or something you've just discovered. Finding out where it came from could become your next little investigation."
+
+        });
+
+    }
+
+
+    if (savedAnswers.objectCuriosity === "What it could be used for") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK FOR A NEW WAY TO USE SOMETHING.",
+
+            reason:
+                "You may look for a tutorial or demonstration showing what an object can do. Something you weren't familiar with could turn out to be surprisingly useful."
+
+        });
+
+    }
+
+
+    if (savedAnswers.objectCuriosity === "How it works") {
+
+        predictions.push({
+
+            title: "YOU MAY SEARCH FOR HOW SOMETHING WORKS.",
+
+            reason:
+                "You might end up watching an explanation or demonstration about something that caught your attention. A simple question could lead you to learn how it works."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // NEW PLACES AND ENVIRONMENTS
+    // --------------------------------------------
+
+    if (savedAnswers.newPlace === "The architecture and design") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK UP A PLACE'S DESIGN.",
+
+            reason:
+                "You may start looking up buildings, locations, or places with interesting designs. You could even save a few images for inspiration."
+
+        });
+
+    }
+
+
+    if (savedAnswers.newPlace === "The people and atmosphere") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK FOR PLACES WITH A PARTICULAR ATMOSPHERE.",
+
+            reason:
+                "You might look for places with a particular atmosphere. Photos, reviews, and videos could help you decide where you'd like to go."
+
+        });
+
+    }
+
+
+    if (savedAnswers.newPlace === "The shops and things to discover") {
+
+        predictions.push({
+
+            title: "YOU MAY EXPLORE WHAT A NEW PLACE HAS TO OFFER.",
+
+            reason:
+                "You may start exploring local shops, events, or places worth visiting. One interesting discovery could lead you to another."
+
+        });
+
+    }
+
+
+    if (savedAnswers.newPlace === "The surrounding nature") {
+
+        predictions.push({
+
+            title: "YOU MAY LOOK FOR A PLACE SURROUNDED BY NATURE.",
+
+            reason:
+                "You might look for parks, outdoor activities, or destinations with beautiful landscapes. A new place to explore could catch your attention."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // SHOPPING HABITS
+    // --------------------------------------------
+
+    if (savedAnswers.shopping === "Often") {
+
+        predictions.push({
+
+            title: "YOU MAY CHECK OUT A NEW PRODUCT.",
+
+            reason:
+                "You might come across a product that makes you stop scrolling. A recommendation or special offer could be enough to make you curious about it."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // ADVERTISEMENTS AND INTERACTIONS
+    // --------------------------------------------
+
+    if (savedAnswers.advertisement === "Sometimes explore it") {
+
+        predictions.push({
+
+            title: "YOU MAY CLICK ON AN ADVERTISEMENT.",
+
+            reason:
+                "You may come across an advertisement that actually interests you. Instead of scrolling past it, you might decide to take a closer look."
+
+        });
+
+    }
+
+
+    if (savedAnswers.clickRate === "Often") {
+
+        predictions.push({
+
+            title: "YOU MAY INTERACT WITH SOMETHING IN YOUR FEED.",
+
+            reason:
+                "You might interact with several posts or videos while browsing. Each click, like, or visit could help the platform decide what to show you next."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // DAILY PHONE HABITS
+    // --------------------------------------------
+
+    if (savedAnswers.phoneTime === "More than 6 hours") {
+
+        predictions.push({
+
+            title: "YOU MAY SPEND MORE TIME ONLINE TODAY.",
+
+            reason:
+                "You may spend another long stretch of time online today. The platform could expect you to return around the same times you usually do."
+
+        });
+
+    }
+
+
+    if (savedAnswers.phoneTime === "Less than 2 hours") {
+
+        predictions.push({
+
+            title: "YOU MAY ONLY CHECK YOUR PHONE BRIEFLY.",
+
+            reason:
+                "You might only check your phone for a few minutes at a time. The system could expect shorter visits rather than long browsing sessions."
+
+        });
+
+    }
+
+
+    if (savedAnswers.morningRoutine === "Check my phone") {
+
+        predictions.push({
+
+            title: "YOU MAY OPEN YOUR PHONE FIRST THING IN THE MORNING.",
+
+            reason:
+                "You may open your phone almost automatically when you wake up. Your morning could begin with checking notifications or looking through new posts."
+
+        });
+
+    }
+
+
+    if (savedAnswers.waitingHabit === "Play a game on my phone") {
+
+        predictions.push({
+
+            title: "YOU MAY OPEN A GAME WHEN YOU HAVE A FEW MINUTES.",
+
+            reason:
+                "You might open a game the next time you have a few minutes to spare. A short wait could turn into another gaming session."
+
+        });
+
+    }
+
+
+    if (savedAnswers.waitingHabit === "Scroll through images or videos") {
+
+        predictions.push({
+
+            title: "YOU MAY START SCROLLING WHILE WAITING.",
+
+            reason:
+                "You may start scrolling through images or videos the next time you have to wait somewhere. One post could easily lead to another."
+
+        });
+
+    }
+
+
+    if (savedAnswers.waitingHabit === "Observe what's happening around me") {
+
+        predictions.push({
+
+            title: "YOU MAY SPEND SOME TIME AWAY FROM YOUR SCREEN.",
+
+            reason:
+                "You might spend a little more time looking around instead of reaching for your phone. Not every spare moment has to turn into another browsing session."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // RECOMMENDATIONS AND INFLUENCE
+    // --------------------------------------------
+
+    if (savedAnswers.influenceLevel === "Yes, a lot") {
+
+        predictions.push({
+
+            title: "YOU MAY FOLLOW A RECOMMENDATION WITHOUT NOTICING.",
+
+            reason:
+                "You may end up clicking on a suggested post without thinking too much about it. Something that appears in your feed could influence what you decide to explore next."
+
+        });
+
+    }
+
+
+    if (savedAnswers.influenceLevel === "No, not really") {
+
+        predictions.push({
+
+            title: "YOU MAY IGNORE A SUGGESTED POST.",
+
+            reason:
+                "You might ignore a recommendation and choose something yourself. Even then, the platform could keep trying to figure out what would catch your attention."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // NIGHT ROUTINE
+    // --------------------------------------------
+
+    if (savedAnswers.nightRoutine === "Play a game") {
+
+        predictions.push({
+
+            title: "YOU MAY PLAY A GAME BEFORE GOING TO BED.",
+
+            reason:
+                "You might open a game before going to bed. What starts as one quick round could keep you playing a little longer."
+
+        });
+
+    }
+
+
+    if (savedAnswers.nightRoutine === "Browse interesting things") {
+
+        predictions.push({
+
+            title: "YOU MAY KEEP BROWSING BEFORE GOING TO BED.",
+
+            reason:
+                "You may tell yourself you'll browse for just a few minutes before sleeping. But one interesting post could lead to another, and then another."
+
+        });
+
+    }
+
+
+    if (savedAnswers.nightRoutine === "Think about or plan tomorrow") {
+
+        predictions.push({
+
+            title: "YOU MAY SEARCH FOR SOMETHING TO HELP PLAN TOMORROW.",
+
+            reason:
+                "You might look up something to help organise the next day. A reminder, an activity, or a new idea could become your next search."
+
+        });
+
+    }
+
+
+
+    // --------------------------------------------
+    // IF NO SPECIFIC PREDICTION MATCHES
+    // --------------------------------------------
+
+    // If none of the answers matched a prediction, check whether
+    // there is at least one answer to use for a more general guess.
+
+    if (predictions.length === 0) {
+
+        if (Object.values(savedAnswers).some(function(answer) {
+            return answer;
+        })) {
+
+            predictions.push({
+
+                title: "YOUR HABITS MAY REPEAT TOMORROW.",
+
+                reason:
+                    "Something you do today could become part of tomorrow's routine. Even a small action might give a platform another clue about what you could do next."
+
+            });
+
+        }
+
+    }
+
+
+    return predictions;
+
+}
+
+
+// ================================================
+// 3. MIX THE PREDICTIONS
+// ================================================
+
+function shufflePredictions(list) {
+
+    // Move through the list backwards and swap each item
+    // with another randomly chosen item.
+    for (let i = list.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [list[i], list[j]] = [list[j], list[i]];
+
+    }
+
+    return list;
+
+}
+
+
+// ================================================
+// 4. GENERATE THE NEXT PREDICTION
+// ================================================
+
+function generatePrediction() {
+
+    // Get the page elements that need to change when the button is clicked.
+    const predictionText =
+        document.getElementById("predictionText");
+
+    const explanation =
+        document.getElementById("predictionExplanation");
+
+    const responseArea =
+        document.getElementById("responseArea");
+
+    const replyMessage =
+        document.getElementById("reply");
+
+    const generateButton =
+        document.getElementById("generateButton");
+
+
+    // Check whether the questionnaire answers exist.
+    // Without them, there is nothing for the system to use.
+
+    if (Object.keys(savedAnswers).length === 0) {
+
+        predictionText.textContent =
+            "WE NEED A FEW MORE CLUES.";
+
+        explanation.textContent =
+            "There are no questionnaire answers saved yet. Go back and complete the questionnaire first so the system has something to work with.";
+
+        responseArea.style.display = "none";
+
+        return;
+
+    }
+
+
+    // Create and shuffle the list only the first time.
+    // This keeps the same shuffled list while the visitor generates more predictions.
+
+    if (predictionList.length === 0) {
+
+        predictionList = createPredictions();
+
+        shufflePredictions(predictionList);
+
+    }
+
+
+    // This is an extra check in case the saved answers didn't match any prediction.
+
+    if (predictionList.length === 0) {
+
+        predictionText.textContent =
+            "NOT ENOUGH INFORMATION.";
+
+        explanation.textContent =
+            "The system couldn't find enough answers to make a prediction. Try completing the questionnaire again.";
+
+        responseArea.style.display = "none";
+
+        return;
+
+    }
+
+
+    // Use the current index to choose a prediction.
+    // The modulo operator sends the index back to the start
+    // if the visitor has already seen every prediction.
+
+    const currentPrediction =
+        predictionList[predictionIndex % predictionList.length];
+
+
+    // Replace the placeholder text with the selected prediction.
+
+    predictionText.textContent =
+        currentPrediction.title;
+
+
+    explanation.textContent =
+        currentPrediction.reason +
+        " Of course, this is only a guess based on your answers. It doesn't mean it will actually happen.";
+
+
+    predictionIndex++;
+
+
+    // Show the yes/no buttons and clear the previous response.
+
+    responseArea.style.display = "block";
+
+    replyMessage.textContent = "";
+
+    generateButton.textContent =
+        "GENERATE ANOTHER PREDICTION";
+
+
+    // Save the displayed prediction so the other pages can access it.
+
+    localStorage.setItem(
+        "experimentPrediction",
+        currentPrediction.title
+    );
+
+
+    // A new prediction means the previous yes/no response no longer applies.
+
+    localStorage.removeItem("predictionResponse");
+
+}
+
+
+// ================================================
+// 5. RECORD THE USER'S RESPONSE
+// ================================================
+
+function reply(answer) {
+
+    const replyMessage =
+        document.getElementById("reply");
+
+
+    // Show a different message depending on whether the visitor agrees.
+
+    if (answer === "yes") {
+
+        replyMessage.textContent =
+            "Interesting. This prediction seems to fit you. Your answer has been recorded as another piece of information.";
+
+    } else {
+
+        replyMessage.textContent =
+            "Not quite right? That's interesting too. Even when a prediction is wrong, the system can learn something from the fact that you disagreed.";
+
+    }
+
+
+    // Save the response so it can be used elsewhere in the experiment.
+
+    localStorage.setItem("predictionResponse", answer);
+
+}
+
+</script>
+
+</body>
+</html>

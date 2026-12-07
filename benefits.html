@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who Benefits?</title>
+    <link rel="stylesheet" href="design.css">
+
+    <style>
+
+        /* -----------------------------------------
+           INTRODUCTION
+        ----------------------------------------- */
+
+        .benefits-intro {
+            max-width: 760px;
+            margin-bottom: 45px;
+        }
+
+
+        /* -----------------------------------------
+           BENEFIT CARDS
+        ----------------------------------------- */
+
+        /* The three groups are displayed side by side.
+           Each card has the same border and background. */
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .benefit {
+            position: relative;
+            padding: 25px;
+            min-height: 260px;
+            border: 1px solid #34446c;
+            border-left: 1px solid #34446c;
+            margin-bottom: 0;
+            background: rgba(15, 25, 52, 0.65);
+        }
+
+        /* These more specific rules keep the second and third
+           cards from inheriting the different border colours
+           used by the shared benefit styles in design.css. */
+
+        .benefits-grid .benefit:nth-child(2),
+        .benefits-grid .benefit:nth-child(3) {
+            border-color: #34446c;
+        }
+
+        .benefit-number {
+            display: block;
+            color: #72d9f7;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .benefit h3 {
+            margin-bottom: 14px;
+            font-size: 21px;
+        }
+
+        .benefit p {
+            color: #a8b4d4;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+
+        /* -----------------------------------------
+           WHAT EACH GROUP GAINS
+        ----------------------------------------- */
+
+        .gain-label {
+            display: block;
+            margin-top: 22px;
+            padding-top: 15px;
+            border-top: 1px solid #34446c;
+            color: #72d9f7;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+
+        /* -----------------------------------------
+           VALUE FLOW
+        ----------------------------------------- */
+
+        /* This section shows how everyday behaviour can
+           become information and then commercial value. */
+
+        .value-flow {
+            margin-top: 55px;
+            padding: 30px;
+            border: 1px solid #34446c;
+            background: rgba(12, 20, 43, 0.7);
+        }
+
+        .flow-title {
+            margin-bottom: 25px;
+        }
+
+        .flow-steps {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .flow-step {
+            padding: 20px 12px;
+            text-align: center;
+            border: 1px solid #34446c;
+            background: rgba(77, 141, 255, 0.06);
+        }
+
+        .flow-step span {
+            display: block;
+            color: #72d9f7;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .flow-step strong {
+            font-size: 15px;
+        }
+
+        .flow-arrow {
+            color: #9b83ff;
+            font-size: 20px;
+        }
+
+
+        /* -----------------------------------------
+           REFLECTION
+        ----------------------------------------- */
+
+        /* The final question is separated from the rest
+           to give the viewer something to think about. */
+
+        .benefit-question {
+            margin-top: 45px;
+            padding: 35px;
+            border: 1px solid rgba(174, 128, 255, 0.35);
+            background: rgba(116, 75, 170, 0.09);
+        }
+
+        .benefit-question h2 {
+            max-width: 700px;
+            margin-bottom: 18px;
+        }
+
+        .benefit-question p {
+            color: #a8b4d4;
+            line-height: 1.8;
+            max-width: 750px;
+        }
+
+
+        /* -----------------------------------------
+           MOBILE
+        ----------------------------------------- */
+
+        /* The cards stack vertically when there isn't enough
+           room to display all three columns. */
+
+        @media (max-width: 850px) {
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefit {
+                min-height: auto;
+            }
+
+            .benefit-number {
+                margin-bottom: 18px;
+            }
+
+        }
+
+        /* The value-flow arrows also become vertical on
+           smaller screens so the steps stay in order. */
+
+        @media (max-width: 600px) {
+
+            .value-flow {
+                padding: 20px;
+            }
+
+            .flow-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+                text-align: center;
+            }
+
+            .benefit-question {
+                padding: 23px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<header>
+    <a class="logo" href="main.html">THE PREDICTION EXPERIMENT</a>
+    <span class="page-name">Who Benefits?</span>
+
+    <details class="menu">
+        <summary>☰ MENU</summary>
+        <nav>
+            <a href="main.html">Main</a>
+            <a href="prediction.html">Prediction</a>
+            <a href="advertisement.html">Advertisements</a>
+            <a href="datacycle.html">Data cycle</a>
+            <a href="predictanswer.html">Predict Answers</a>
+            <a href="benefits.html">Who benefits?</a>
+            <a href="report.html">Final report</a>
+        </nav>
+    </details>
+</header>
+
+
+<main>
+
+    <p class="eyebrow">09 / The economy of prediction</p>
+
+    <h1>WHO BENEFITS<br>
+        <span class="accent">FROM YOUR DATA?</span>
+    </h1>
+
+    <div class="benefits-intro">
+
+        <p class="lead">
+            Our online activity can be worth a lot to companies.
+            The information we leave behind helps them understand
+            our habits, make predictions and find ways to influence
+            what we might do next. But who actually benefits from it?
+        </p>
+
+    </div>
+
+
+    <!-- ---------------------------------------
+         THREE PARTICIPANTS
+    ---------------------------------------- -->
+
+    <p class="eyebrow">THE PARTIES</p>
+
+    <h2>THREE SIDES OF THE SAME SYSTEM.</h2>
+
+
+    <div class="benefits-grid">
+
+        <!-- PLATFORMS -->
+
+        <section class="benefit">
+
+            <span class="benefit-number">01 - THE INFRASTRUCTURE</span>
+
+            <h3>PLATFORMS</h3>
+
+            <p>
+                Platforms are where much of this activity takes place.
+                They collect and process information about what people
+                do online. They can then use it to keep users engaged,
+                improve their services and support their business models.
+            </p>
+
+            <span class="gain-label">
+                WHAT THEY GAIN
+            </span>
+
+            <p>
+                More data, user engagement and opportunities to make money.
+            </p>
+
+        </section>
+
+
+        <!-- ADVERTISERS -->
+
+        <section class="benefit">
+
+            <span class="benefit-number">02 - THE CUSTOMERS</span>
+
+            <h3>ADVERTISERS</h3>
+
+            <p>
+                Advertisers can pay to reach specific audiences.
+                Instead of showing the same advertisement to everyone,
+                they can use information and predictions to reach people
+                who might be more interested in what they are offering.
+            </p>
+
+            <span class="gain-label">
+                WHAT THEY GAIN
+            </span>
+
+            <p>
+                Access to targeted audiences and potential customers.
+            </p>
+
+        </section>
+
+
+        <!-- USERS -->
+
+        <section class="benefit">
+
+            <span class="benefit-number">03 - THE SOURCE</span>
+
+            <h3>USERS</h3>
+
+            <p>
+                Users are the ones creating much of the information
+                being collected. In return, they get personalized
+                recommendations, convenient services and content
+                that is more likely to interest them.
+            </p>
+
+            <span class="gain-label">
+                WHAT THEY GAIN
+            </span>
+
+            <p>
+                Convenience, personalized content and access to services.
+            </p>
+
+        </section>
+
+    </div>
+
+
+    <!-- ---------------------------------------
+         HOW VALUE MOVES
+    ---------------------------------------- -->
+
+    <section class="value-flow">
+
+        <div class="flow-title">
+
+            <p class="eyebrow">THE EXCHANGE</p>
+
+            <h2>HOW DOES THE VALUE MOVE?</h2>
+
+            <p style="color:#a8b4d4; margin-top:10px;">
+                It starts with our everyday actions. Those actions
+                become data, which can be used to make predictions
+                and create business opportunities.
+            </p>
+
+        </div>
+
+
+        <div class="flow-steps">
+
+            <div class="flow-step">
+
+                <span>01 - INPUT</span>
+
+                <strong>USER BEHAVIOUR</strong>
+
+            </div>
+
+
+            <div class="flow-arrow">→</div>
+
+
+            <div class="flow-step">
+
+                <span>02 - PROCESS</span>
+
+                <strong>DATA & PREDICTIONS</strong>
+
+            </div>
+
+
+            <div class="flow-arrow">→</div>
+
+
+            <div class="flow-step">
+
+                <span>03 - VALUE</span>
+
+                <strong>COMMERCIAL OPPORTUNITIES</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ---------------------------------------
+         FINAL QUESTION
+    ---------------------------------------- -->
+
+    <section class="benefit-question">
+
+        <p class="eyebrow">QUESTIONS TO CONSIDER</p>
+
+        <h2>
+            IF YOUR BEHAVIOUR CREATES VALUE,
+            WHO SHOULD CONTROL THAT VALUE?
+        </h2>
+
+        <p>
+            Think about it: you are the one searching, watching,
+            clicking and sharing information. Companies can use
+            those actions to make predictions and earn money.
+            So, how much of that exchange are you actually aware of?
+            And is the convenience we get in return worth what
+            we give up?
+        </p>
+
+    </section>
+
+
+    <div class="actions">
+        <a class="btn alt" href="main.html">BACK TO MAIN</a>
+    </div>
+
+</main>
+
+
+<footer>
+    <span>THE PREDICTION EXPERIMENT</span>
+    <span>Tasha Pakita Kanzi | CART 211</span>
+</footer>
+
+
+</body>
+</html>

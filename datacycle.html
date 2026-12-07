@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Cycle</title>
+    <link rel="stylesheet" href="design.css">
+
+    <style>
+
+        /* -----------------------------------------
+           CIRCULAR DATA DIAGRAM
+        ----------------------------------------- */
+
+        .cycle-diagram {
+            position: relative;
+            width: 100%;
+            max-width: 760px;
+            aspect-ratio: 1 / 1;
+            margin: 55px auto 35px;
+        }
+
+        /* The dashed circle represents the continuous movement
+           of information through the four stages. */
+
+        .cycle-ring {
+            position: absolute;
+            width: 65%;
+            height: 65%;
+            left: 17.5%;
+            top: 17.5%;
+            border: 2px dashed rgba(114, 217, 247, 0.35);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(77, 141, 255, 0.08);
+        }
+
+        /* A small glowing point makes the circular path
+           a little more visible. */
+
+        .cycle-ring::after {
+            content: "";
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            top: -6px;
+            left: 50%;
+            border-radius: 50%;
+            background: #72d9f7;
+            box-shadow: 0 0 15px #72d9f7;
+        }
+
+        /* The arrows show the direction in which the process moves. */
+
+        .cycle-arrow {
+            position: absolute;
+            color: #72d9f7;
+            font-size: 27px;
+            text-shadow: 0 0 15px rgba(114, 217, 247, 0.6);
+            z-index: 2;
+        }
+
+        .arrow-one {
+            top: 14%;
+            right: 21%;
+            transform: rotate(45deg);
+        }
+
+        .arrow-two {
+            bottom: 20%;
+            right: 14%;
+            transform: rotate(135deg);
+        }
+
+        .arrow-three {
+            bottom: 14%;
+            left: 21%;
+            transform: rotate(225deg);
+        }
+
+        .arrow-four {
+            top: 20%;
+            left: 14%;
+            transform: rotate(315deg);
+        }
+
+        /* The centre stays between the four stages. */
+
+        .cycle-center {
+            position: absolute;
+            width: 29%;
+            height: 29%;
+            top: 35.5%;
+            left: 35.5%;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            background: radial-gradient(circle, #243c70, #111a38 75%);
+            border: 1px solid #4d8dff;
+            box-shadow:
+                0 0 28px rgba(77, 141, 255, 0.22),
+                inset 0 0 25px rgba(77, 141, 255, 0.12);
+            z-index: 2;
+        }
+
+        .cycle-center span {
+            color: #72d9f7;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .cycle-center strong {
+            color: #f3f5ff;
+            font-size: clamp(13px, 2vw, 19px);
+            line-height: 1.3;
+        }
+
+
+        /* -----------------------------------------
+           INTERACTIVE STAGES
+        ----------------------------------------- */
+
+        /* Each stage is a button so the explanation below
+           can change when someone selects a different one. */
+
+        .cycle-step {
+            position: absolute;
+            width: 28%;
+            min-height: 155px;
+            padding: 20px;
+            border: 1px solid #34446c;
+            border-radius: 12px;
+            background: rgba(18, 26, 53, 0.97);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            z-index: 3;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            transition:
+                border-color 0.25s,
+                background 0.25s,
+                transform 0.25s,
+                box-shadow 0.25s;
+        }
+
+        .cycle-step:hover {
+            border-color: #72d9f7;
+            background: #19294d;
+            transform: translateY(-5px);
+        }
+
+        .cycle-step.active {
+            border-color: #72d9f7;
+            background: #1c315b;
+            box-shadow:
+                0 0 25px rgba(114, 217, 247, 0.13),
+                inset 0 0 20px rgba(114, 217, 247, 0.04);
+        }
+
+        .cycle-step b {
+            display: block;
+            color: #72d9f7;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .cycle-step h3 {
+            color: #f3f5ff;
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .cycle-step p {
+            color: #a8b4d4;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Each button is placed around the centre of the diagram. */
+
+        .collect {
+            top: 0;
+            left: 36%;
+        }
+
+        .analyze {
+            top: 36%;
+            right: 0;
+        }
+
+        .predict {
+            bottom: 0;
+            left: 36%;
+        }
+
+        .influence {
+            top: 36%;
+            left: 0;
+        }
+
+
+        /* -----------------------------------------
+           STAGE EXPLANATION
+        ----------------------------------------- */
+
+        /* This box displays a longer explanation of whichever
+           stage is currently selected. */
+
+        .stage-detail {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 30px;
+            border: 1px solid #34446c;
+            border-left: 3px solid #72d9f7;
+            background: rgba(18, 26, 53, 0.75);
+            min-height: 180px;
+        }
+
+        .stage-detail .eyebrow {
+            color: #72d9f7;
+            margin-bottom: 12px;
+        }
+
+        .stage-detail h2 {
+            margin-bottom: 14px;
+        }
+
+        .stage-detail p {
+            color: #a8b4d4;
+            line-height: 1.8;
+        }
+
+
+        /* -----------------------------------------
+           VIEWER DATA SECTION
+        ----------------------------------------- */
+
+        /* The six boxes show what information this experiment
+           has saved during the different activities. */
+
+        .viewer-data {
+            margin-top: 65px;
+        }
+
+        .data-intro {
+            max-width: 700px;
+            color: #a8b4d4;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .data-item {
+            padding: 22px;
+            border: 1px solid #34446c;
+            background: rgba(18, 26, 53, 0.8);
+            min-height: 135px;
+        }
+
+        .data-item span {
+            display: block;
+            color: #72d9f7;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .data-item strong {
+            display: block;
+            color: #f3f5ff;
+            font-family: "Redaction 50", Georgia, serif;
+            font-size: 22px;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .data-item p {
+            color: #a8b4d4;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .data-note {
+            margin-top: 18px;
+            color: #a8b4d4;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+
+        /* -----------------------------------------
+           FINAL MESSAGE
+        ----------------------------------------- */
+
+        .cycle-ending {
+            margin-top: 55px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid #34446c;
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(55, 94, 164, 0.18),
+                    rgba(12, 19, 41, 0.85)
+                );
+        }
+
+        .cycle-ending h2 {
+            color: #72d9f7;
+            margin-bottom: 15px;
+        }
+
+        .cycle-ending p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #a8b4d4;
+            line-height: 1.8;
+        }
+
+
+        /* -----------------------------------------
+           MOBILE
+        ----------------------------------------- */
+
+        /* On smaller screens, the circular diagram becomes
+           a vertical list so the stages are easier to read. */
+
+        @media (max-width: 760px) {
+
+            .cycle-diagram {
+                aspect-ratio: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+                margin-top: 30px;
+            }
+
+            .cycle-ring,
+            .cycle-arrow {
+                display: none;
+            }
+
+            .cycle-center {
+                position: relative;
+                width: 160px;
+                height: 160px;
+                left: auto;
+                top: auto;
+                align-self: center;
+                order: 0;
+            }
+
+            .cycle-step {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                left: auto;
+                right: auto;
+                top: auto;
+                bottom: auto;
+            }
+
+            .collect {
+                order: 1;
+            }
+
+            .analyze {
+                order: 2;
+            }
+
+            .predict {
+                order: 3;
+            }
+
+            .influence {
+                order: 4;
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stage-detail {
+                padding: 22px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .cycle-step {
+                transition: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<header>
+    <a class="logo" href="main.html">THE PREDICTION EXPERIMENT</a>
+    <span class="page-name">Data Cycle</span>
+
+    <details class="menu">
+        <summary>☰ MENU</summary>
+        <nav>
+            <a href="main.html">Main</a>
+            <a href="prediction.html">Prediction</a>
+            <a href="advertisement.html">Advertisements</a>
+            <a href="datacycle.html">Data cycle</a>
+            <a href="predictanswer.html">Predict Answers</a>
+            <a href="benefits.html">Who benefits?</a>
+            <a href="report.html">Final report</a>
+        </nav>
+    </details>
+</header>
+
+
+<main>
+
+    <p class="eyebrow">07 / Data cycle</p>
+
+    <h1>THE DATA<br>
+        <span class="accent">CYCLE.</span>
+    </h1>
+
+    <p class="lead">
+        Our online activity doesn't just disappear after we do something.
+        It can be collected, studied and used to make predictions about
+        what we might do next. And those predictions can influence what
+        we see online.
+    </p>
+
+
+    <!-- ---------------------------------------
+         CIRCULAR DATA CYCLE
+    ---------------------------------------- -->
+
+    <div class="cycle-diagram">
+
+        <div class="cycle-ring"></div>
+
+        <span class="cycle-arrow arrow-one">➜</span>
+        <span class="cycle-arrow arrow-two">➜</span>
+        <span class="cycle-arrow arrow-three">➜</span>
+        <span class="cycle-arrow arrow-four">➜</span>
+
+
+        <div class="cycle-center">
+            <span>BEHAVIOURAL</span>
+            <strong>DATA<br>CYCLE</strong>
+        </div>
+
+
+        <!-- Stage 1 -->
+        <button class="cycle-step collect active" data-stage="collect">
+
+            <b>FIRST STAGE</b>
+
+            <h3>COLLECT</h3>
+
+            <p>
+                Searches, clicks, views and other online actions
+                leave behind information.
+            </p>
+
+        </button>
+
+
+        <!-- Stage 2 -->
+        <button class="cycle-step analyze" data-stage="analyze">
+
+            <b>SECOND STAGE</b>
+
+            <h3>ANALYZE</h3>
+
+            <p>
+                That information is studied to find patterns
+                and possible interests.
+            </p>
+
+        </button>
+
+
+        <!-- Stage 3 -->
+        <button class="cycle-step predict" data-stage="predict">
+
+            <b>THIRD STAGE</b>
+
+            <h3>PREDICT</h3>
+
+            <p>
+                These patterns can help predict what someone
+                might do or want next.
+            </p>
+
+        </button>
+
+
+        <!-- Stage 4 -->
+        <button class="cycle-step influence" data-stage="influence">
+
+            <b>FOURTH STAGE</b>
+
+            <h3>INFLUENCE</h3>
+
+            <p>
+                Recommendations and targeted content can
+                affect what someone chooses to do next.
+            </p>
+
+        </button>
+
+    </div>
+
+
+    <!-- ---------------------------------------
+         INTERACTIVE STAGE EXPLANATION
+    ---------------------------------------- -->
+
+    <section class="stage-detail" id="stageDetail">
+
+        <p class="eyebrow" id="stageNumber">FIRST STAGE / 01</p>
+
+        <h2 id="stageTitle">COLLECTING BEHAVIOUR.</h2>
+
+        <p id="stageDescription">
+            Almost everything we do online can leave behind some kind
+            of information. Searching for something, clicking a link,
+            watching a video or spending time on a certain page can all
+            reveal something about our interests and habits.
+
+            In this experiment, your questionnaire answers and
+            advertisement interactions are examples of the information
+            being collected.
+        </p>
+
+    </section>
+
+
+    <!-- ---------------------------------------
+         VIEWER DATA
+    ---------------------------------------- -->
+
+    <section class="viewer-data">
+
+        <p class="eyebrow">YOUR EXPERIMENT / RECORDED SIGNALS</p>
+
+        <h2>YOUR DATA<br>
+            <span class="accent">IN THE CYCLE.</span>
+        </h2>
+
+        <p class="data-intro">
+            So, what has this website actually recorded about you?
+            The information below comes from your activity during
+            the experiment. These details are used to build the
+            simulated profile and make its predictions.
+        </p>
+
+
+        <div class="data-grid">
+
+            <div class="data-item">
+
+                <span>01 / QUESTIONNAIRE</span>
+
+                <strong id="answerCount">0 ANSWERS</strong>
+
+                <p>
+                    The number of answers saved from the first questionnaire.
+                </p>
+
+            </div>
+
+
+            <div class="data-item">
+
+                <span>02 / PREDICTION</span>
+
+                <strong id="predictionStatus">NOT GENERATED</strong>
+
+                <p>
+                    Shows whether the website has created a prediction
+                    based on your answers.
+                </p>
+
+            </div>
+
+
+            <div class="data-item">
+
+                <span>03 / ADVERTISEMENT</span>
+
+                <strong id="adCategory">NO CATEGORY</strong>
+
+                <p>
+                    The last advertisement category you selected.
+                </p>
+
+            </div>
+
+
+            <div class="data-item">
+
+                <span>04 / INTERACTIONS</span>
+
+                <strong id="interactionCount">0 CLICKS</strong>
+
+                <p>
+                    The total number of advertisement interactions
+                    saved by the website.
+                </p>
+
+            </div>
+
+
+            <div class="data-item">
+
+                <span>05 / PREDICTION RESPONSE</span>
+
+                <strong id="predictionResponse">NO RESPONSE</strong>
+
+                <p>
+                    Whether you agreed or disagreed with the prediction
+                    made about you.
+                </p>
+
+            </div>
+
+
+            <div class="data-item">
+
+                <span>06 / FINAL CHOICE</span>
+
+                <strong id="testChoice">NO CHOICE</strong>
+
+                <p>
+                    The option you selected during the final experiment.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ---------------------------------------
+         ENDING
+    ---------------------------------------- -->
+
+    <section class="cycle-ending">
+
+        <h2>THE CYCLE NEVER REALLY ENDS.</h2>
+
+        <p>
+            Every new action can leave behind more information.
+            That information can help create new predictions, which
+            can then influence what we see and do online.
+
+            And once we interact with that content, the process starts
+            all over again.
+        </p>
+
+    </section>
+
+
+    <div class="actions">
+        <a class="btn alt" href="main.html">BACK TO MAIN</a>
+    </div>
+
+</main>
+
+
+<footer>
+    <span>THE PREDICTION EXPERIMENT</span>
+    <span>Tasha Pakita Kanzi | CART 211</span>
+</footer>
+
+
+<script>
+
+/*
+    This script handles two things on this page.
+
+    First, it lets the viewer click on each stage of the data cycle
+    to read a longer explanation. The information for each stage
+    is stored in one object, so the same click function can update
+    the title, number and description.
+
+    Second, it reads the information saved during the experiment
+    from localStorage. This includes questionnaire answers,
+    predictions, advertisement interactions and the viewer's
+    final choices. The values are then displayed in the data boxes.
+*/
+
+
+// --------------------------------------------------
+// 1. INTERACTIVE DATA CYCLE
+// --------------------------------------------------
+
+// Each stage has its own explanation.
+// Clicking a stage changes the text displayed underneath.
+
+const stageInformation = {
+
+    collect: {
+        number: "FIRST STAGE / 01",
+        title: "COLLECTING BEHAVIOUR.",
+        description:
+            "Almost everything we do online can leave behind some kind " +
+            "of information. Searching for something, clicking a link, " +
+            "watching a video or spending time on a certain page can all " +
+            "reveal something about our interests and habits. " +
+            "In this experiment, your questionnaire answers and " +
+            "advertisement interactions are examples of the information " +
+            "being collected."
+    },
+
+    analyze: {
+        number: "SECOND STAGE / 02",
+        title: "FINDING PATTERNS.",
+        description:
+            "Once information has been collected, it can be compared " +
+            "to find patterns. For example, if someone keeps watching " +
+            "gaming videos or clicking on gaming advertisements, a " +
+            "system might start to associate that person with gaming. " +
+            "This experiment uses the answers and categories you select " +
+            "to create a simple version of that process."
+    },
+
+    predict: {
+        number: "THIRD STAGE / 03",
+        title: "GUESSING WHAT COMES NEXT.",
+        description:
+            "After finding patterns in someone's activity, a system " +
+            "can use them to make predictions about what that person " +
+            "might do next. It could try to guess what they want to watch, " +
+            "buy or explore. These predictions are based on patterns, " +
+            "though, so they aren't always right."
+    },
+
+    influence: {
+        number: "FOURTH STAGE / 04",
+        title: "SHAPING WHAT WE SEE.",
+        description:
+            "The predictions can then be used to decide what content " +
+            "someone is shown. This could include advertisements, " +
+            "recommendations or suggested videos. What we see might " +
+            "influence what we click on or choose to do next. Those " +
+            "new actions create more information, bringing the process " +
+            "back to the beginning."
+    }
+
+};
+
+
+// Get the elements that display the explanation.
+
+const stageButtons =
+    document.querySelectorAll(".cycle-step");
+
+const stageNumber =
+    document.getElementById("stageNumber");
+
+const stageTitle =
+    document.getElementById("stageTitle");
+
+const stageDescription =
+    document.getElementById("stageDescription");
+
+
+// Change the explanation when a stage is clicked.
+
+stageButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const selectedStage = button.dataset.stage;
+
+        const information = stageInformation[selectedStage];
+
+
+        // Update the explanation.
+
+        stageNumber.textContent = information.number;
+
+        stageTitle.textContent = information.title;
+
+        stageDescription.textContent = information.description;
+
+
+        // Remove the highlight from the previous stage.
+
+        stageButtons.forEach(function(otherButton) {
+            otherButton.classList.remove("active");
+        });
+
+        // Highlight the stage that was just selected.
+
+        button.classList.add("active");
+
+    });
+
+});
+
+
+// --------------------------------------------------
+// 2. READ THE VIEWER'S STORED DATA
+// --------------------------------------------------
+
+// The questionnaire answers are saved as a JSON object.
+// The try/catch also prevents an error if the saved information
+// cannot be read.
+
+let answers = {};
+
+try {
+
+    answers =
+        JSON.parse(localStorage.getItem("experimentAnswers")) || {};
+
+} catch (error) {
+
+    answers = {};
+
+}
+
+
+// Count the questionnaire answers.
+
+const answerTotal = Object.keys(answers).length;
+
+
+// Display the number of answers.
+
+document.getElementById("answerCount").textContent =
+    answerTotal + (answerTotal === 1 ? " ANSWER" : " ANSWERS");
+
+
+// --------------------------------------------------
+// 3. PREDICTION INFORMATION
+// --------------------------------------------------
+
+const prediction =
+    localStorage.getItem("experimentPrediction");
+
+if (prediction) {
+
+    document.getElementById("predictionStatus").textContent =
+        "GENERATED";
+
+} else {
+
+    document.getElementById("predictionStatus").textContent =
+        "NOT GENERATED";
+
+}
+
+
+// --------------------------------------------------
+// 4. ADVERTISEMENT INFORMATION
+// --------------------------------------------------
+
+// Read the last advertisement category selected.
+
+const selectedCategory =
+    localStorage.getItem("selectedAdCategory");
+
+if (selectedCategory) {
+
+    document.getElementById("adCategory").textContent =
+        selectedCategory.toUpperCase();
+
+} else {
+
+    document.getElementById("adCategory").textContent =
+        "NO CATEGORY";
+
+}
+
+
+// Read the advertisement interaction history.
+
+let adInteractions = [];
+
+try {
+
+    adInteractions =
+        JSON.parse(localStorage.getItem("adInteractions")) || [];
+
+} catch (error) {
+
+    adInteractions = [];
+
+}
+
+
+// Display the total number of interactions.
+
+document.getElementById("interactionCount").textContent =
+    adInteractions.length +
+    (adInteractions.length === 1 ? " CLICK" : " CLICKS");
+
+
+// --------------------------------------------------
+// 5. PREDICTION RESPONSE
+// --------------------------------------------------
+
+// The response is saved as either "yes" or "no".
+
+const response =
+    localStorage.getItem("predictionResponse");
+
+if (response === "yes") {
+
+    document.getElementById("predictionResponse").textContent =
+        "ACCEPTED";
+
+} else if (response === "no") {
+
+    document.getElementById("predictionResponse").textContent =
+        "REJECTED";
+
+} else {
+
+    document.getElementById("predictionResponse").textContent =
+        "NO RESPONSE";
+
+}
+
+
+// --------------------------------------------------
+// 6. FINAL EXPERIMENT CHOICE
+// --------------------------------------------------
+
+const finalChoice =
+    localStorage.getItem("experimentTestChoice");
+
+if (finalChoice) {
+
+    document.getElementById("testChoice").textContent =
+        finalChoice;
+
+} else {
+
+    document.getElementById("testChoice").textContent =
+        "NO CHOICE";
+
+}
+
+</script>
+
+</body>
+</html>

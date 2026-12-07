@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Questionnaire | The Prediction Experiment</title>
+
+    <!-- Shared stylesheet used by the other pages. -->
+    <link rel="stylesheet" href="design.css">
+</head>
+
+<body class="no-nav">
+
+    <!-- Header with the website title and current page name. -->
+    <header>
+        <a class="logo" href="index.html">
+            THE PREDICTION EXPERIMENT
+        </a>
+
+        <span class="page-name">Quiz</span>
+    </header>
+
+
+    <main>
+
+        <!-- Introduction to the questionnaire. -->
+        <p class="eyebrow">02 / Quiz</p>
+
+        <h1>
+            LET'S GET TO <span class="accent">KNOW</span> YOU...
+        </h1>
+
+        <p class="lead">
+            Choose the answers that feel closest to your habits.
+        </p>
+
+
+        <!-- All questions are inside one form so the answers can be collected together. -->
+        <form id="quiz">
+
+            <div class="questions">
+
+                <!-- QUESTION 1: Daily phone usage. -->
+
+                <fieldset class="question">
+                    <legend>01. How much time do you spend on your phone each day?</legend>
+
+                    <label><input type="radio" name="phoneTime" value="Less than 2 hours" required> Less than 2 hours</label>
+                    <label><input type="radio" name="phoneTime" value="2–4 hours"> 2–4 hours</label>
+                    <label><input type="radio" name="phoneTime" value="4–6 hours"> 4–6 hours</label>
+                    <label><input type="radio" name="phoneTime" value="More than 6 hours"> More than 6 hours</label>
+                </fieldset>
+
+
+                <!-- QUESTION 2: Morning routine. -->
+
+                <fieldset class="question">
+                    <legend>02. When you wake up, what is usually the first thing you do?</legend>
+
+                    <label><input type="radio" name="morningRoutine" value="Check my phone" required> Check my phone</label>
+                    <label><input type="radio" name="morningRoutine" value="Stretch and take my time"> Stretch and take my time</label>
+                    <label><input type="radio" name="morningRoutine" value="Listen to something"> Listen to something</label>
+                    <label><input type="radio" name="morningRoutine" value="Get ready immediately"> Get ready immediately</label>
+                    <label><input type="radio" name="morningRoutine" value="Look outside or check the weather"> Look outside or check the weather</label>
+                </fieldset>
+
+
+                <!-- QUESTION 3: Most common online activity. -->
+
+                <fieldset class="question">
+                    <legend>03. What do you do most often online?</legend>
+
+                    <label><input type="radio" name="onlineActivity" value="Watching videos" required> Watching videos</label>
+                    <label><input type="radio" name="onlineActivity" value="Social media"> Social media</label>
+                    <label><input type="radio" name="onlineActivity" value="Gaming"> Gaming</label>
+                    <label><input type="radio" name="onlineActivity" value="Research and learning"> Research and learning</label>
+                </fieldset>
+
+
+                <!-- QUESTION 4: What someone does while waiting. -->
+
+                <fieldset class="question">
+                    <legend>04. When you're waiting somewhere, what do you usually do?</legend>
+
+                    <label><input type="radio" name="waitingHabit" value="Play a game on my phone" required> Play a game on my phone</label>
+                    <label><input type="radio" name="waitingHabit" value="Scroll through images or videos"> Scroll through images or videos</label>
+                    <label><input type="radio" name="waitingHabit" value="Listen to music"> Listen to music</label>
+                    <label><input type="radio" name="waitingHabit" value="Read something"> Read something</label>
+                    <label><input type="radio" name="waitingHabit" value="Observe what's happening around me"> Observe what's happening around me</label>
+                </fieldset>
+
+
+                <!-- QUESTION 5: How new content is discovered. -->
+
+                <fieldset class="question">
+                    <legend>05. How do you usually discover new content?</legend>
+
+                    <label><input type="radio" name="discovery" value="Recommendations" required> Recommendations</label>
+                    <label><input type="radio" name="discovery" value="Friends"> Friends</label>
+                    <label><input type="radio" name="discovery" value="Search engines"> Search engines</label>
+                    <label><input type="radio" name="discovery" value="Exploring myself"> Exploring myself</label>
+                </fieldset>
+
+
+                <!-- QUESTION 6: What happens after finding interesting content. -->
+
+                <fieldset class="question">
+                    <legend>06. When you find something interesting online, what do you usually do?</legend>
+
+                    <label><input type="radio" name="interestingContent" value="Save it for later" required> Save it for later</label>
+                    <label><input type="radio" name="interestingContent" value="Share it with someone"> Share it with someone</label>
+                    <label><input type="radio" name="interestingContent" value="Look for more information"> Look for more information</label>
+                    <label><input type="radio" name="interestingContent" value="Try it myself"> Try it myself</label>
+                    <label><input type="radio" name="interestingContent" value="Move on to something else"> Move on to something else</label>
+                </fieldset>
+
+
+                <!-- QUESTION 7: Types of content that attract attention. -->
+
+                <fieldset class="question">
+                    <legend>07. Which content catches your attention?</legend>
+
+                    <label><input type="radio" name="content" value="Entertainment" required> Entertainment</label>
+                    <label><input type="radio" name="content" value="Technology"> Technology</label>
+                    <label><input type="radio" name="content" value="Art and design"> Art and design</label>
+                    <label><input type="radio" name="content" value="News and information"> News and information</label>
+                </fieldset>
+
+
+                <!-- QUESTION 8: Clothing choices. -->
+
+                <fieldset class="question">
+                    <legend>08. How do you usually choose what to wear?</legend>
+
+                    <label><input type="radio" name="clothingChoice" value="Based on comfort" required> Based on comfort</label>
+                    <label><input type="radio" name="clothingChoice" value="Based on colours and combinations"> Based on colours and combinations</label>
+                    <label><input type="radio" name="clothingChoice" value="Based on the occasion"> Based on the occasion</label>
+                    <label><input type="radio" name="clothingChoice" value="Based on my mood"> Based on my mood</label>
+                    <label><input type="radio" name="clothingChoice" value="I usually wear familiar outfits"> I usually wear familiar outfits</label>
+                </fieldset>
+
+
+                <!-- QUESTION 9: How often recommendations are clicked. -->
+
+                <fieldset class="question">
+                    <legend>09. How often do you click on recommended content?</legend>
+
+                    <label><input type="radio" name="clickRate" value="Often" required> Often</label>
+                    <label><input type="radio" name="clickRate" value="Sometimes"> Sometimes</label>
+                    <label><input type="radio" name="clickRate" value="Rarely"> Rarely</label>
+                    <label><input type="radio" name="clickRate" value="Never"> Never</label>
+                </fieldset>
+
+
+                <!-- QUESTION 10: Habits while listening to music. -->
+
+                <fieldset class="question">
+                    <legend>10. What do you tend to do while listening to music?</legend>
+
+                    <label><input type="radio" name="musicHabit" value="Imagine scenes or stories" required> Imagine scenes or stories</label>
+                    <label><input type="radio" name="musicHabit" value="Focus on the lyrics"> Focus on the lyrics</label>
+                    <label><input type="radio" name="musicHabit" value="Move or dance"> Move or dance</label>
+                    <label><input type="radio" name="musicHabit" value="Work on something else"> Work on something else</label>
+                    <label><input type="radio" name="musicHabit" value="Simply relax"> Simply relax</label>
+                </fieldset>
+
+
+                <!-- QUESTION 11: How someone chooses what to watch. -->
+
+                <fieldset class="question">
+                    <legend>11. How do you choose what to watch?</legend>
+
+                    <label><input type="radio" name="watchChoice" value="What is popular" required> What is popular</label>
+                    <label><input type="radio" name="watchChoice" value="What I already like"> What I already like</label>
+                    <label><input type="radio" name="watchChoice" value="Something new"> Something new</label>
+                    <label><input type="radio" name="watchChoice" value="What friends suggest"> What friends suggest</label>
+                </fieldset>
+
+
+                <!-- QUESTION 12: Activities during unexpected free time. -->
+
+                <fieldset class="question">
+                    <legend>12. When you have an unexpected free afternoon, what sounds most appealing?</legend>
+
+                    <label><input type="radio" name="freeAfternoon" value="Playing something" required> Playing something</label>
+                    <label><input type="radio" name="freeAfternoon" value="Making or creating something"> Making or creating something</label>
+                    <label><input type="radio" name="freeAfternoon" value="Discovering new music"> Discovering new music</label>
+                    <label><input type="radio" name="freeAfternoon" value="Going somewhere new"> Going somewhere new</label>
+                    <label><input type="radio" name="freeAfternoon" value="Exploring something online"> Exploring something online</label>
+                </fieldset>
+
+
+                <!-- QUESTION 13: Online shopping habits. -->
+
+                <fieldset class="question">
+                    <legend>13. How often do you shop online?</legend>
+
+                    <label><input type="radio" name="shopping" value="Often" required> Often</label>
+                    <label><input type="radio" name="shopping" value="Sometimes"> Sometimes</label>
+                    <label><input type="radio" name="shopping" value="Rarely"> Rarely</label>
+                    <label><input type="radio" name="shopping" value="Never"> Never</label>
+                </fieldset>
+
+
+                <!-- QUESTION 14: Curiosity about unfamiliar objects. -->
+
+                <fieldset class="question">
+                    <legend>14. When you see an unfamiliar object, what catches your attention first?</legend>
+
+                    <label><input type="radio" name="objectCuriosity" value="How it works" required> How it works</label>
+                    <label><input type="radio" name="objectCuriosity" value="How it looks"> How it looks</label>
+                    <label><input type="radio" name="objectCuriosity" value="What it could be used for"> What it could be used for</label>
+                    <label><input type="radio" name="objectCuriosity" value="Its colours and details"> Its colours and details</label>
+                    <label><input type="radio" name="objectCuriosity" value="Where it might have come from"> Where it might have come from</label>
+                </fieldset>
+
+
+                <!-- QUESTION 15: What influences decisions. -->
+
+                <fieldset class="question">
+                    <legend>15. What influences your decisions most?</legend>
+
+                    <label><input type="radio" name="influence" value="Reviews" required> Reviews</label>
+                    <label><input type="radio" name="influence" value="Friends and family"> Friends and family</label>
+                    <label><input type="radio" name="influence" value="Personal research"> Personal research</label>
+                    <label><input type="radio" name="influence" value="Recommendations"> Recommendations</label>
+                </fieldset>
+
+
+                <!-- QUESTION 16: Phone home screen organization. -->
+
+                <fieldset class="question">
+                    <legend>16. How do you usually organize your phone's home screen?</legend>
+
+                    <label><input type="radio" name="phoneOrganization" value="Practical apps within easy reach" required> Practical apps within easy reach</label>
+                    <label><input type="radio" name="phoneOrganization" value="A carefully arranged layout"> A carefully arranged layout</label>
+                    <label><input type="radio" name="phoneOrganization" value="Lots of entertainment apps"> Lots of entertainment apps</label>
+                    <label><input type="radio" name="phoneOrganization" value="Mostly communication and music"> Mostly communication and music</label>
+                    <label><input type="radio" name="phoneOrganization" value="I rarely organize it"> I rarely organize it</label>
+                </fieldset>
+
+
+                <!-- QUESTION 17: Reactions to advertisements. -->
+
+                <fieldset class="question">
+                    <legend>17. When you see an advertisement, what do you do?</legend>
+
+                    <label><input type="radio" name="advertisement" value="Click if interested" required> Click if interested</label>
+                    <label><input type="radio" name="advertisement" value="Ignore it"> Ignore it</label>
+                    <label><input type="radio" name="advertisement" value="Watch it"> Watch it</label>
+                    <label><input type="radio" name="advertisement" value="Sometimes explore it"> Sometimes explore it</label>
+                </fieldset>
+
+
+                <!-- QUESTION 18: What someone notices in a new place. -->
+
+                <fieldset class="question">
+                    <legend>18. When you visit a new place, what do you notice first?</legend>
+
+                    <label><input type="radio" name="newPlace" value="The architecture and design" required> The architecture and design</label>
+                    <label><input type="radio" name="newPlace" value="The people and atmosphere"> The people and atmosphere</label>
+                    <label><input type="radio" name="newPlace" value="The shops and things to discover"> The shops and things to discover</label>
+                    <label><input type="radio" name="newPlace" value="The technology and facilities"> The technology and facilities</label>
+                    <label><input type="radio" name="newPlace" value="The surrounding nature"> The surrounding nature</label>
+                </fieldset>
+
+
+                <!-- QUESTION 19: Awareness of recommendation influence. -->
+
+                <fieldset class="question">
+                    <legend>19. Do you think recommendations influence what you do?</legend>
+
+                    <label><input type="radio" name="influenceLevel" value="Yes, a lot" required> Yes, a lot</label>
+                    <label><input type="radio" name="influenceLevel" value="A little"> A little</label>
+                    <label><input type="radio" name="influenceLevel" value="Not really"> Not really</label>
+                    <label><input type="radio" name="influenceLevel" value="I am not sure"> I am not sure</label>
+                </fieldset>
+
+
+                <!-- QUESTION 20: Night routine. -->
+
+                <fieldset class="question">
+                    <legend>20. Before going to sleep, what are you most likely to do?</legend>
+
+                    <label><input type="radio" name="nightRoutine" value="Watch something" required> Watch something</label>
+                    <label><input type="radio" name="nightRoutine" value="Listen to music"> Listen to music</label>
+                    <label><input type="radio" name="nightRoutine" value="Play a game"> Play a game</label>
+                    <label><input type="radio" name="nightRoutine" value="Browse interesting things"> Browse interesting things</label>
+                    <label><input type="radio" name="nightRoutine" value="Think about or plan tomorrow"> Think about or plan tomorrow</label>
+                </fieldset>
+
+            </div>
+
+
+            <!-- Navigation buttons at the end of the questionnaire. -->
+            <div class="actions">
+
+                <a class="btn alt" href="index.html">
+                    BACK
+                </a>
+
+                <button type="submit">
+                    SAVE ANSWERS
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- Footer with the website title and project information. -->
+    <footer>
+        <span>THE PREDICTION EXPERIMENT</span>
+        <span>Tasha Pakita Kanzi | CART 211</span>
+    </footer>
+
+
+    <script>
+
+        /*
+            This script collects the answers from the questionnaire
+            and saves them in the browser. When the form is submitted,
+            FormData reads the selected answer from each question and
+            puts everything into one object. The object is then saved
+            in localStorage so the other pages can use the answers to
+            create the visitor's profile and predictions. Old profile
+            results are also cleared before moving to the next page,
+            so they don't interfere with a new attempt.
+        */
+
+
+        // The form is used to collect all the selected answers.
+        const quiz = document.getElementById("quiz");
+
+
+        // This runs when the visitor clicks the save answers button.
+        quiz.addEventListener("submit", function(event) {
+
+            // Stops the browser from refreshing the page after submission.
+            event.preventDefault();
+
+
+            // FormData collects the selected answer from each question.
+            const data = new FormData(quiz);
+
+            // Each question name becomes a key, and its selected answer becomes the value.
+            const answers = {};
+
+            for (const [question, answer] of data.entries()) {
+
+                answers[question] = answer;
+
+            }
+
+
+            // Check that all 20 questions have an answer before continuing.
+            if (Object.keys(answers).length !== 20) {
+
+                alert("Please answer all 20 questions before continuing.");
+
+                return;
+
+            }
+
+
+            // Convert the answers object into text so it can be saved in localStorage.
+            localStorage.setItem(
+                "experimentAnswers",
+                JSON.stringify(answers)
+            );
+
+
+            // Remove the previous profile results so the new answers
+            // can generate a fresh profile.
+            localStorage.removeItem("profilePassion");
+            localStorage.removeItem("profileSecondaryPassion");
+            localStorage.removeItem("profilePortraitIndex");
+
+
+            // Move to the page that displays the saved answers.
+            window.location.href = "confirmquiz.html";
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Final Report</title>
+
+    <link rel="stylesheet" href="design.css">
+
+
+    <style>
+
+        /* =========================================
+           1. GENERAL REPORT
+        ========================================= */
+
+        /* Make the page scroll smoothly. */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body.report {
+            position: relative;
+            isolation: isolate;
+        }
+
+        /* This layer slowly introduces red as the
+           visitor moves down the page. */
+
+        .decay-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(120, 15, 48, 0.25),
+                    rgba(190, 25, 65, 0.28)
+                );
+
+            opacity: 0;
+            transition: opacity 0.15s linear;
+        }
+
+        /* Keep the page content above the red overlay. */
+        header,
+        main,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Keep the navigation above the report content. */
+
+        .report header {
+            position: relative;
+            z-index: 20;
+        }
+
+        .report .menu {
+            position: relative;
+            z-index: 21;
+        }
+
+        .report .menu nav {
+            z-index: 22;
+        }
+
+        .report h1 {
+            margin-bottom: 20px;
+        }
+
+        .report-intro {
+            max-width: 780px;
+        }
+
+
+        /* =========================================
+           2. ORIGINAL REPORT SECTIONS
+        ========================================= */
+
+        .report-section {
+            margin-top: 28px;
+            padding: 25px;
+            border: 1px solid #34446c;
+            background: rgba(15, 25, 52, 0.72);
+            transition:
+                border-color 0.6s,
+                background 0.6s,
+                box-shadow 0.6s;
+        }
+
+        .report-section h2 {
+            margin-bottom: 18px;
+        }
+
+        /* Each line shows one piece of information
+           from the experiment summary. */
+
+        .reportline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+
+            padding: 14px 0;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.12);
+
+            font-size: 13px;
+        }
+
+        .reportline:last-child {
+            border-bottom: none;
+        }
+
+        .reportline span:first-child {
+            color: #a8b4d4;
+        }
+
+        .reportline span:last-child {
+            color: #72d9f7;
+            text-align: right;
+        }
+
+        .report-answer {
+            padding: 15px 0;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .report-answer:last-child {
+            border-bottom: none;
+        }
+
+        .report-answer span {
+            display: block;
+            margin-bottom: 6px;
+
+            color: #72d9f7;
+
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .report-answer p {
+            color: #f3f5ff;
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .report-empty {
+            color: #a8b4d4;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================================
+           3. TRANSITIONAL SYSTEM MESSAGES
+        ========================================= */
+
+        .transition-message {
+            margin-top: 55px;
+            margin-bottom: 35px;
+            padding: 20px 0;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.15);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.15);
+
+            transition: border-color 0.5s;
+        }
+
+        .transition-message p {
+            color: #72d9f7;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .transition-message h2 {
+            font-size: clamp(22px, 4vw, 38px);
+            line-height: 1.3;
+        }
+
+
+        /* =========================================
+           4. SIGNAL ARCHIVE
+        ========================================= */
+
+        .signal-archive {
+            position: relative;
+            margin-top: 65px;
+            padding: 30px 25px;
+
+            border: 1px solid #754052;
+
+            background:
+                linear-gradient(
+                    160deg,
+                    rgba(36, 17, 40, 0.85),
+                    rgba(30, 13, 30, 0.92)
+                );
+
+            transition:
+                border-color 0.6s,
+                background 0.6s,
+                box-shadow 0.6s;
+        }
+
+        .archive-heading {
+            margin-bottom: 35px;
+        }
+
+        .archive-heading .eyebrow {
+            color: #E39AAF;
+        }
+
+        .archive-heading h2 {
+            color: #F5DCE4;
+            margin: 12px 0;
+        }
+
+        .archive-heading p {
+            color: #BCA5B2;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        /* Individual archive entries */
+
+        .archive-group {
+            margin-top: 35px;
+            padding-top: 20px;
+
+            border-top:
+                1px solid rgba(255, 141, 163, 0.25);
+        }
+
+        .archive-group h3 {
+            margin-bottom: 18px;
+
+            color: #FF8DA3;
+
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .archive-row {
+            position: relative;
+            display: grid;
+            grid-template-columns: 95px 1fr;
+            gap: 15px;
+
+            padding: 12px 10px;
+            margin-bottom: 5px;
+
+            border-left: 2px solid rgba(255, 100, 135, 0.35);
+
+            background: rgba(110, 28, 55, 0.12);
+
+            opacity: 0;
+            transform: translateY(8px);
+
+            transition:
+                opacity 0.5s,
+                transform 0.5s,
+                background 0.4s;
+        }
+
+        /* JavaScript adds this class when a row enters the screen. */
+        .archive-row.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .archive-row:hover {
+            background: rgba(150, 35, 70, 0.25);
+        }
+
+        .archive-code {
+            color: #CF8197;
+            font-size: 9px;
+            letter-spacing: 1px;
+            line-height: 1.8;
+        }
+
+        .archive-value {
+            color: #E5C8D2;
+            font-size: 12px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .archive-row:nth-child(odd) .archive-value {
+            color: #F0D6DF;
+        }
+
+
+        /* =========================================
+           5. DISTORTED DATA
+        ========================================= */
+
+        .corruption-section {
+            margin-top: 75px;
+            padding: 30px 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(75, 16, 39, 0.55),
+                    rgba(35, 10, 25, 0.85)
+                );
+
+            border: 1px solid rgba(200, 62, 94, 0.45);
+
+            transition: box-shadow 0.5s;
+        }
+
+        .corruption-title {
+            margin-bottom: 30px;
+        }
+
+        .corruption-title p {
+            color: #FF819B;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .corruption-title h2 {
+            color: #FF9BAE;
+            font-size: clamp(25px, 4vw, 40px);
+        }
+
+        .corrupt-line {
+            position: relative;
+            margin: 25px 0;
+            padding: 12px 0;
+
+            color: #FF839C;
+            font-family: "Archivo", Arial, sans-serif;
+            font-size: clamp(12px, 2vw, 17px);
+            font-weight: 600;
+            letter-spacing: 2px;
+
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .corrupt-line.small {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #C85C79;
+        }
+
+        .corrupt-line.large {
+            font-size: clamp(20px, 4vw, 34px);
+            color: #FF718A;
+        }
+
+        /* These two pseudo-elements create the glitch effect
+           by showing shifted copies of the same text. */
+
+        .corrupt-line.glitch {
+            position: relative;
+            text-shadow:
+                2px 0 rgba(255, 30, 85, 0.6),
+                -2px 0 rgba(120, 120, 255, 0.4);
+        }
+
+        .corrupt-line.glitch::before,
+        .corrupt-line.glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 100%;
+            overflow: hidden;
+            opacity: 0.65;
+            pointer-events: none;
+        }
+
+        .corrupt-line.glitch::before {
+            color: #FF315C;
+            clip-path: inset(15% 0 65% 0);
+            transform: translateX(3px);
+            animation: glitchOne 3s infinite steps(2);
+        }
+
+        .corrupt-line.glitch::after {
+            color: #B68CFF;
+            clip-path: inset(65% 0 12% 0);
+            transform: translateX(-3px);
+            animation: glitchTwo 4s infinite steps(2);
+        }
+
+        @keyframes glitchOne {
+            0%, 90%, 100% {
+                transform: translateX(0);
+            }
+
+            92% {
+                transform: translateX(5px);
+            }
+
+            94% {
+                transform: translateX(-3px);
+            }
+
+            96% {
+                transform: translateX(2px);
+            }
+        }
+
+        @keyframes glitchTwo {
+            0%, 86%, 100% {
+                transform: translateX(0);
+            }
+
+            88% {
+                transform: translateX(-5px);
+            }
+
+            90% {
+                transform: translateX(4px);
+            }
+
+            93% {
+                transform: translateX(-2px);
+            }
+        }
+
+
+        /* =========================================
+           6. FINAL SYSTEM MESSAGE
+        ========================================= */
+
+        .final-message {
+            margin-top: 90px;
+            padding: 40px 25px;
+
+            border-top: 1px solid #9D344F;
+            border-bottom: 1px solid #9D344F;
+
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(120, 18, 50, 0.35),
+                    rgba(15, 8, 18, 0.8)
+                );
+
+            text-align: center;
+        }
+
+        .final-message .eyebrow {
+            color: #FF718A;
+        }
+
+        .final-message h2 {
+            margin: 22px 0;
+
+            color: #FF617E;
+
+            font-size: clamp(32px, 6vw, 65px);
+            line-height: 1.1;
+        }
+
+        .final-message h3 {
+            margin: 25px 0;
+
+            color: #FFFFFF;
+
+            font-size: clamp(17px, 3vw, 26px);
+            letter-spacing: 1px;
+        }
+
+        .final-message p {
+            max-width: 700px;
+            margin: 0 auto;
+
+            color: #C9AEB8;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .final-system-log {
+            margin-top: 35px;
+            color: #FF718A;
+            font-size: 10px;
+            line-height: 2.2;
+            letter-spacing: 2px;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* =========================================
+           7. END EXPERIMENT
+        ========================================= */
+
+        .end-area {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .end-area p {
+            margin-bottom: 22px;
+            color: #BCA5B2;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .end-button {
+            padding: 15px 28px;
+
+            border: 1px solid #D84C6A;
+            background: rgba(170, 34, 67, 0.18);
+
+            color: #FF9CAF;
+
+            font-family: "Archivo", Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .end-button:hover {
+            background: #A52F50;
+            border-color: #FF8DA3;
+            color: white;
+
+            box-shadow:
+                0 0 25px rgba(255, 76, 113, 0.2);
+        }
+
+
+        /* =========================================
+           8. CREDIT
+        ========================================= */
+
+        .model-credit {
+            margin-top: 55px;
+            padding: 25px 0;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.15);
+
+            text-align: center;
+        }
+
+        .model-credit p {
+            color: #a8b4d4;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .model-credit a {
+            color: #FF8DA3;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 141, 163, 0.4);
+        }
+
+        .model-credit a:hover {
+            color: white;
+        }
+
+
+        /* =========================================
+           9. RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .report-section {
+                padding: 18px;
+            }
+
+            .reportline {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .reportline span:last-child {
+                text-align: left;
+            }
+
+            .signal-archive {
+                padding: 20px 14px;
+            }
+
+            .archive-row {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .archive-code {
+                font-size: 8px;
+            }
+
+            .corruption-section {
+                padding: 22px 14px;
+            }
+
+            .final-message {
+                padding: 35px 15px;
+            }
+
+        }
+
+
+        /* =========================================
+           10. REDUCED MOTION
+        ========================================= */
+
+        /* Turn off some animations for visitors who
+           have reduced motion enabled on their device. */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .corrupt-line.glitch::before,
+            .corrupt-line.glitch::after {
+                animation: none;
+            }
+
+            .archive-row {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="report">
+
+
+<!-- This overlay becomes more visible as the visitor scrolls down. -->
+<div class="decay-overlay" id="decayOverlay"></div>
+
+
+<header>
+
+    <a class="logo" href="main.html">THE PREDICTION EXPERIMENT</a>
+
+    <span class="page-name">Final Report</span>
+
+    <details class="menu">
+
+        <summary>☰ MENU</summary>
+
+        <nav>
+            <a href="main.html">Main</a>
+            <a href="prediction.html">Prediction</a>
+            <a href="advertisement.html">Advertisements</a>
+            <a href="datacycle.html">Data cycle</a>
+            <a href="predictanswer.html">Predict Answers</a>
+            <a href="benefits.html">Who benefits?</a>
+            <a href="report.html">Final report</a>
+        </nav>
+
+    </details>
+
+</header>
+
+
+<main>
+
+
+    <!-- =========================================
+         PART 1: NORMAL REPORT
+    ========================================== -->
+
+    <p class="eyebrow">10 / Experiment complete</p>
+
+    <h1>
+        YOUR DIGITAL<br>
+        <span class="accent">REPORT.</span>
+    </h1>
+
+    <div class="report-intro">
+
+        <p class="lead">
+            Here is everything you shared and all the choices you made
+            during the experiment.
+
+            Some of these things might seem small on their own, but
+            when put together, they can reveal patterns about your
+            habits, interests and behaviour.
+        </p>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="panel report-section">
+
+        <span class="tag">EXPERIMENT SUMMARY</span>
+
+        <div class="reportline">
+            <span>Answers recorded</span>
+            <span id="count">Loading...</span>
+        </div>
+
+        <div class="reportline">
+            <span>Did the prediction match?</span>
+            <span id="prediction-response">Loading...</span>
+        </div>
+
+        <div class="reportline">
+            <span>Selected ad category</span>
+            <span id="advertisement-choice">Loading...</span>
+        </div>
+
+        <div class="reportline">
+            <span>Ads you interacted with</span>
+            <span id="advertisement-count">Loading...</span>
+        </div>
+
+        <div class="reportline">
+            <span>Your choice in the test</span>
+            <span id="test-choice">Loading...</span>
+        </div>
+
+    </div>
+
+
+    <!-- QUESTIONNAIRE ANSWERS -->
+
+    <div class="panel report-section">
+
+        <p class="eyebrow">01 / What you shared</p>
+
+        <h2>YOUR ANSWERS</h2>
+
+        <div id="answers">
+            <p class="report-empty">Retrieving your answers...</p>
+        </div>
+
+    </div>
+
+
+    <!-- PREDICTION -->
+
+    <div class="panel report-section">
+
+        <p class="eyebrow">02 / What the system predicted</p>
+
+        <h2>THE PREDICTION</h2>
+
+        <div id="prediction-result">
+            <p class="report-empty">Retrieving your prediction...</p>
+        </div>
+
+    </div>
+
+
+    <!-- INTERACTIONS -->
+
+    <div class="panel report-section">
+
+        <p class="eyebrow">03 / What you did during the experiment</p>
+
+        <h2>YOUR ACTIVITY</h2>
+
+        <div id="interactions">
+            <p class="report-empty">Retrieving your interactions...</p>
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         PART 2: FIRST SIGNS OF CHANGE
+    ========================================== -->
+
+    <section class="transition-message">
+
+        <p>04 / PUTTING THE INFORMATION TOGETHER</p>
+
+        <h2>
+            EVERY LITTLE ACTION LEFT A TRACE.
+        </h2>
+
+    </section>
+
+
+    <!-- =========================================
+         PART 3: SIGNAL ARCHIVE
+    ========================================== -->
+
+    <section class="signal-archive">
+
+        <div class="archive-heading">
+
+            <p class="eyebrow">05 / The data archive</p>
+
+            <h2>IT'S ALL STILL HERE.</h2>
+
+            <p>
+                Here's what the experiment collected along the way.
+
+                Your answers, choices and interactions have been
+                put together in one place. Some information even
+                appears more than once, just like data being copied
+                and stored by a system.
+            </p>
+
+        </div>
+
+
+        <!-- Original recorded data -->
+
+        <div class="archive-group">
+
+            <h3>01 / WHAT YOU ENTERED</h3>
+
+            <div id="original-signals"></div>
+
+        </div>
+
+
+        <!-- System interpretations -->
+
+        <div class="archive-group">
+
+            <h3>02 / HOW THE SYSTEM READS IT</h3>
+
+            <div id="classified-signals"></div>
+
+        </div>
+
+
+        <!-- Repeated information -->
+
+        <div class="archive-group">
+
+            <h3>03 / THE SAME DATA, AGAIN</h3>
+
+            <div id="repeated-signals"></div>
+
+        </div>
+
+
+        <!-- Archive logs -->
+
+        <div class="archive-group">
+
+            <h3>04 / STORED RECORDS</h3>
+
+            <div id="archive-logs"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PART 4: DISTORTION
+    ========================================== -->
+
+    <section class="corruption-section">
+
+        <div class="corruption-title">
+
+            <p>06 / SOMETHING ISN'T RIGHT</p>
+
+            <h2>THE DATA IS STILL THERE.</h2>
+
+        </div>
+
+
+        <div id="corrupted-data"></div>
+
+
+        <div class="corrupt-line small glitch"
+             data-text="SAVED // COPIED // SAVED AGAIN">
+
+            SAVED // COPIED // SAVED AGAIN
+
+        </div>
+
+
+        <div class="corrupt-line large glitch"
+             data-text="IT DOESN'T JUST GO AWAY.">
+
+            IT DOESN'T JUST GO AWAY.
+
+        </div>
+
+
+        <div class="corrupt-line glitch"
+             data-text="DATA FOUND // DATA FOUND">
+
+            DATA FOUND // DATA FOUND
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PART 5: FINAL MESSAGE
+    ========================================== -->
+
+    <section class="final-message">
+
+        <p class="eyebrow">07 / That's the end</p>
+
+        <h2>THE SYSTEM<br>HAS ITS ANSWER.</h2>
+
+        <h3>BUT DOES IT REALLY KNOW YOU?</h3>
+
+        <p>
+            Throughout this experiment, your answers and choices
+            were collected and turned into information.
+
+            That information was used to make predictions about
+            your interests, habits and what you might do next.
+
+            <br><br>
+
+            But there's a lot more to a person than a few answers
+            and clicks. Maybe you chose something because you were
+            curious. Maybe you changed your mind. Maybe your answer
+            would be completely different tomorrow.
+
+            <br><br>
+
+            A system can find patterns in what we do, but that
+            doesn't mean it knows everything about us.
+
+            <br><br>
+
+            So, if companies can use our online activity to learn
+            so much about us, how much of that information should
+            they really have?
+        </p>
+
+
+        <div class="final-system-log">
+
+            END OF REPORT<br>
+
+            YOUR ANSWERS HAVE BEEN SAVED<br>
+
+            PROFILE GENERATED<br>
+
+            END OF REPORT // END OF REPORT
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PART 6: END EXPERIMENT
+    ========================================== -->
+
+    <div class="end-area">
+
+        <p>
+            That's everything for this experiment.
+
+            You can go back and explore the information again,
+            or end the experiment and delete everything that
+            was saved in this browser.
+        </p>
+
+        <button
+            class="return-button"
+            type="button"
+            onclick="returnToExperiment()">
+
+            RETURN TO EXPERIMENT
+
+        </button>
+
+        <br><br>
+
+        <button
+            class="end-button"
+            type="button"
+            onclick="endExperiment()">
+
+            END EXPERIMENT
+
+        </button>
+
+    </div>
+
+
+    <!-- =========================================
+         PART 7: CREDIT
+    ========================================== -->
+
+    <div class="model-credit">
+
+        <p class="eyebrow">CREDITS</p>
+
+        <p>
+            Profile images from iStock, Magnific, StockCake,
+            Vecteezy, Crayon, Dreamstime and ArtStation.
+        </p>
+
+    </div>
+
+
+</main>
+
+
+<footer>
+
+    <span>THE PREDICTION EXPERIMENT</span>
+
+    <span>Tasha Pakita Kanzi | CART 211</span>
+
+</footer>
+
+
+
+<script>
+
+/*
+    This script gathers all the information saved during the
+    experiment and uses it to build the final report. It first
+    reads the questionnaire answers, predictions and interactions
+    from localStorage. Then it displays them in the report and
+    creates the archive entries from the same information. The
+    last parts control the scrolling effects and the two buttons
+    at the bottom: one returns to the experiment without deleting
+    anything, while the other clears the saved information.
+*/
+
+
+// ================================================
+// 1. GET THE SAVED DATA
+// ================================================
+
+// All information comes from localStorage.
+// Nothing is sent to a server by this report.
+
+let saved = {};
+
+try {
+
+    saved = JSON.parse(
+        localStorage.getItem("experimentAnswers") || "{}"
+    ) || {};
+
+} catch (error) {
+
+    saved = {};
+
+}
+
+
+// These names make the questionnaire answers easier to read in the report.
+
+const questionLabels = {
+
+    phoneTime: "Time spent on your phone",
+    morningRoutine: "Morning routine",
+    onlineActivity: "Online activity",
+    waitingHabit: "Waiting habits",
+    discovery: "Content discovery",
+    interestingContent: "Interesting content",
+    content: "Preferred content",
+    clothingChoice: "Clothing choices",
+    clickRate: "Clicking behaviour",
+    musicHabit: "Music habits",
+    watchChoice: "Watching habits",
+    freeAfternoon: "Free time",
+    shopping: "Shopping habits",
+    objectCuriosity: "Object curiosity",
+    influence: "Influence of recommendations",
+    phoneOrganization: "Phone organization",
+    advertisement: "Advertising behaviour",
+    newPlace: "New environments",
+    influenceLevel: "Perceived influence",
+    nightRoutine: "Night routine"
+
+};
+
+
+// Retrieve the other experiment information.
+
+const prediction =
+    localStorage.getItem("experimentPrediction");
+
+const predictionResponse =
+    localStorage.getItem("predictionResponse");
+
+const selectedAd =
+    localStorage.getItem("selectedAdCategory");
+
+const testChoice =
+    localStorage.getItem("experimentTestChoice");
+
+const testOption =
+    localStorage.getItem("experimentTestOption");
+
+const profilePortrait =
+    localStorage.getItem("profilePortraitIndex");
+
+
+// Retrieve the advertisement interaction history.
+
+let adInteractions = [];
+
+try {
+
+    adInteractions = JSON.parse(
+        localStorage.getItem("adInteractions") || "[]"
+    ) || [];
+
+} catch (error) {
+
+    adInteractions = [];
+
+}
+
+
+// ================================================
+// 2. FORMAT THE DATA
+// ================================================
+
+function formatValue(value) {
+
+    // Give missing information a readable message.
+
+    if (value === null || value === undefined) {
+
+        return "Nothing recorded";
+
+    }
+
+
+    // Convert objects into text so they can be displayed.
+
+    if (typeof value === "object") {
+
+        return JSON.stringify(value);
+
+    }
+
+
+    return String(value);
+
+}
+
+
+// Count the questionnaire answers that were actually recorded.
+
+const answerCount = Object.keys(questionLabels).filter(
+    function(key) {
+
+        return saved[key] !== undefined && saved[key] !== "";
+
+    }
+).length;
+
+
+// ================================================
+// 3. DISPLAY THE SUMMARY
+// ================================================
+
+// Fill in the five values at the top of the report.
+
+document.getElementById("count").textContent =
+    answerCount + " of 20 answers";
+
+
+document.getElementById("prediction-response").textContent =
+
+    predictionResponse === "yes" ?
+
+    "Yes, it got it right" :
+
+    predictionResponse === "no" ?
+
+    "No, it got it wrong" :
+
+    "No answer yet";
+
+
+document.getElementById("advertisement-choice").textContent =
+    selectedAd || "No category selected";
+
+
+document.getElementById("advertisement-count").textContent =
+    adInteractions.length + " interactions";
+
+
+document.getElementById("test-choice").textContent =
+
+    testChoice && testOption ?
+
+    testOption + " — " + testChoice :
+
+    "No choice made";
+
+
+// ================================================
+// 4. DISPLAY QUESTIONNAIRE ANSWERS
+// ================================================
+
+const answersContainer =
+    document.getElementById("answers");
+
+answersContainer.innerHTML = "";
+
+
+if (answerCount === 0) {
+
+    // Show a message if the questionnaire was not completed.
+
+    const empty = document.createElement("p");
+
+    empty.className = "report-empty";
+
+    empty.textContent =
+        "There are no answers to show yet.";
+
+    answersContainer.appendChild(empty);
+
+} else {
+
+    // Go through the question labels and display each saved answer.
+
+    Object.keys(questionLabels).forEach(function(key) {
+
+        const answer = saved[key];
+
+        if (answer !== undefined && answer !== "") {
+
+            const block = document.createElement("div");
+
+            block.className = "report-answer";
+
+
+            const label = document.createElement("span");
+
+            label.textContent = questionLabels[key];
+
+
+            const value = document.createElement("p");
+
+            value.textContent = formatValue(answer);
+
+
+            block.appendChild(label);
+
+            block.appendChild(value);
+
+            answersContainer.appendChild(block);
+
+        }
+
+    });
+
+}
+
+
+// ================================================
+// 5. DISPLAY THE PREDICTION
+// ================================================
+
+const predictionContainer =
+    document.getElementById("prediction-result");
+
+predictionContainer.innerHTML = "";
+
+
+if (prediction) {
+
+    const text = document.createElement("p");
+
+    text.className = "report-empty";
+
+    text.textContent = prediction;
+
+    predictionContainer.appendChild(text);
+
+} else {
+
+    const empty = document.createElement("p");
+
+    empty.className = "report-empty";
+
+    empty.textContent =
+        "The experiment didn't generate a prediction.";
+
+    predictionContainer.appendChild(empty);
+
+}
+
+
+// ================================================
+// 6. BUILD A COMPLETE LIST OF RECORDED SIGNALS
+// ================================================
+
+// Every piece of experiment information is placed
+// into one collection so it can be reused in the
+// archive and the distorted section.
+
+const records = [];
+
+
+// Questionnaire answers.
+
+Object.keys(questionLabels).forEach(function(key) {
+
+    if (saved[key] !== undefined && saved[key] !== "") {
+
+        records.push({
+
+            label: questionLabels[key],
+
+            value: formatValue(saved[key]),
+
+            type: "QUESTIONNAIRE"
+
+        });
+
+    }
+
+});
+
+
+// Include any additional questionnaire fields
+// that may have been added later.
+
+Object.keys(saved).forEach(function(key) {
+
+    if (!questionLabels[key]) {
+
+        records.push({
+
+            label: key,
+
+            value: formatValue(saved[key]),
+
+            type: "ADDITIONAL ANSWER"
+
+        });
+
+    }
+
+});
+
+
+// Generated prediction.
+
+if (prediction) {
+
+    records.push({
+
+        label: "Generated prediction",
+
+        value: prediction,
+
+        type: "PREDICTION"
+
+    });
+
+}
+
+
+// Response to prediction.
+
+if (predictionResponse) {
+
+    records.push({
+
+        label: "Prediction response",
+
+        value: predictionResponse,
+
+        type: "RESPONSE"
+
+    });
+
+}
+
+
+// Selected advertisement category.
+
+if (selectedAd) {
+
+    records.push({
+
+        label: "Selected advertisement category",
+
+        value: selectedAd,
+
+        type: "ADVERTISEMENT"
+
+    });
+
+}
+
+
+// Every individual advertisement interaction.
+
+adInteractions.forEach(function(category, index) {
+
+    records.push({
+
+        label: "Advertisement interaction " + (index + 1),
+
+        value: formatValue(category),
+
+        type: "ADVERTISEMENT CLICK"
+
+    });
+
+});
+
+
+// Unexpected choice.
+
+if (testChoice) {
+
+    records.push({
+
+        label: "Unexpected choice",
+
+        value: testChoice,
+
+        type: "EXPERIMENT TEST"
+
+    });
+
+}
+
+
+// Selected option.
+
+if (testOption) {
+
+    records.push({
+
+        label: "Selected option",
+
+        value: testOption,
+
+        type: "EXPERIMENT TEST"
+
+    });
+
+}
+
+
+// Random profile portrait assignment.
+// This is a visual assignment, not an inferred trait.
+
+if (profilePortrait !== null) {
+
+    records.push({
+
+        label: "Assigned profile portrait",
+
+        value: "Portrait identifier " + profilePortrait,
+
+        type: "PROFILE ASSIGNMENT"
+
+    });
+
+}
+
+
+// ================================================
+// 7. DISPLAY THE INTERACTION SUMMARY
+// ================================================
+
+const interactionsContainer =
+    document.getElementById("interactions");
+
+interactionsContainer.innerHTML = "";
+
+
+// This function creates one answer-style block for the activity section.
+
+function addInteraction(labelText, valueText) {
+
+    const block = document.createElement("div");
+
+    block.className = "report-answer";
+
+
+    const label = document.createElement("span");
+
+    label.textContent = labelText;
+
+
+    const value = document.createElement("p");
+
+    value.textContent = valueText;
+
+
+    block.appendChild(label);
+
+    block.appendChild(value);
+
+    interactionsContainer.appendChild(block);
+
+}
+
+
+if (records.length === 0) {
+
+    addInteraction(
+        "Recorded information",
+        "Nothing was recorded here yet."
+    );
+
+} else {
+
+    records.forEach(function(record) {
+
+        addInteraction(record.label, record.value);
+
+    });
+
+}
+
+
+// ================================================
+// 8. CREATE ARCHIVE ROWS
+// ================================================
+
+// This function creates the individual lines
+// that appear throughout the archive.
+
+function addArchiveRow(container, code, value) {
+
+    const row = document.createElement("div");
+
+    row.className = "archive-row";
+
+
+    const codeText = document.createElement("span");
+
+    codeText.className = "archive-code";
+
+    codeText.textContent = code;
+
+
+    const valueText = document.createElement("span");
+
+    valueText.className = "archive-value";
+
+    valueText.textContent = value;
+
+
+    row.appendChild(codeText);
+
+    row.appendChild(valueText);
+
+    container.appendChild(row);
+
+}
+
+
+// Get the archive containers.
+
+const originalSignals =
+    document.getElementById("original-signals");
+
+const classifiedSignals =
+    document.getElementById("classified-signals");
+
+const repeatedSignals =
+    document.getElementById("repeated-signals");
+
+const archiveLogs =
+    document.getElementById("archive-logs");
+
+
+// ================================================
+// 9. REPEAT EVERY RECORDED PIECE OF DATA
+// ================================================
+
+// Every record creates several different lines.
+// This is what makes the archive grow as more
+// information is recorded during the experiment.
+
+records.forEach(function(record, index) {
+
+    const number = String(index + 1).padStart(3, "0");
+
+    const label = record.label.toUpperCase();
+
+    const value = record.value;
+
+
+    // FIRST: the original information.
+
+    addArchiveRow(
+
+        originalSignals,
+
+        "INPUT / " + number,
+
+        label + " : " + value
+
+    );
+
+
+    // SECOND: a possible system classification.
+
+    addArchiveRow(
+
+        classifiedSignals,
+
+        "CLASS / " + number,
+
+        "POSSIBLE SIGNAL : " + label
+
+    );
+
+
+    addArchiveRow(
+
+        classifiedSignals,
+
+        "INTERPRET / " + number,
+
+        "RECORDED VALUE : " + value
+
+    );
+
+
+    // THIRD: repeated information.
+
+    addArchiveRow(
+
+        repeatedSignals,
+
+        "TRACE / " + number,
+
+        value + " // " + value
+
+    );
+
+
+    addArchiveRow(
+
+        repeatedSignals,
+
+        "REPEAT / " + number,
+
+        label + " // " + label
+
+    );
+
+
+    // FOURTH: archive records.
+
+    addArchiveRow(
+
+        archiveLogs,
+
+        "ARCHIVE / " + number,
+
+        "SIGNAL RETAINED : " + value
+
+    );
+
+
+    addArchiveRow(
+
+        archiveLogs,
+
+        "COPY / " + number,
+
+        "RECORD STORED // " + label
+
+    );
+
+});
+
+
+// ================================================
+// 10. ADD EXTRA SYSTEM MESSAGES
+// ================================================
+
+// These messages make the archive feel like
+// a system that is still processing information.
+
+const systemMessages = [
+
+    "NEW INFORMATION SAVED.",
+
+    "A NEW SIGNAL WAS FOUND.",
+
+    "POSSIBLE PATTERN DETECTED.",
+
+    "INFORMATION ADDED.",
+
+    "ACTIVITY RECORDED.",
+
+    "DATA ADDED TO PROFILE.",
+
+    "NEW INTERPRETATION CREATED.",
+
+    "SIGNAL ADDED TO ARCHIVE.",
+
+    "SAVED FOR LATER.",
+
+    "PATTERN UPDATED.",
+
+    "PREVIOUS ACTIVITY STILL AVAILABLE.",
+
+    "COLLECTION CONTINUES."
+
+];
+
+
+systemMessages.forEach(function(message, index) {
+
+    addArchiveRow(
+
+        archiveLogs,
+
+        "SYSTEM / " + String(index + 1).padStart(3, "0"),
+
+        message
+
+    );
+
+});
+
+
+// ================================================
+// 11. CREATE THE DISTORTED DATA
+// ================================================
+
+// The same information now appears in a more
+// unsettling and repetitive format.
+
+const corruptedData =
+    document.getElementById("corrupted-data");
+
+
+records.forEach(function(record, index) {
+
+    const value = record.value.toUpperCase();
+
+    const label = record.label.toUpperCase();
+
+
+    // Show the original value.
+
+    const firstLine = document.createElement("div");
+
+    firstLine.className = "corrupt-line glitch";
+
+    firstLine.textContent = value;
+
+    firstLine.setAttribute("data-text", value);
+
+    corruptedData.appendChild(firstLine);
+
+
+    // Repeat it.
+
+    const secondLine = document.createElement("div");
+
+    secondLine.className = "corrupt-line small";
+
+    secondLine.textContent =
+        label + " // " + value;
+
+    corruptedData.appendChild(secondLine);
+
+
+    // Make the information feel like a system log.
+
+    const thirdLine = document.createElement("div");
+
+    thirdLine.className = "corrupt-line glitch";
+
+    thirdLine.textContent =
+        "RETAINED : " + value + " // " + value;
+
+    thirdLine.setAttribute(
+        "data-text",
+        "RETAINED : " + value + " // " + value
+    );
+
+    corruptedData.appendChild(thirdLine);
+
+});
+
+
+// ================================================
+// 12. SCROLL-BASED COLOUR TRANSFORMATION
+// ================================================
+
+// Get the red overlay so its opacity can change as the page scrolls.
+
+const decayOverlay =
+    document.getElementById("decayOverlay");
+
+
+function updateDecay() {
+
+    const scrollPosition = window.scrollY;
+
+    const pageHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    let progress = 0;
+
+    if (pageHeight > 0) {
+
+        progress = scrollPosition / pageHeight;
+
+    }
+
+
+    // The red overlay becomes stronger as the
+    // visitor moves towards the bottom.
+
+    decayOverlay.style.opacity =
+        Math.min(progress * 1.15, 0.85);
+
+}
+
+
+window.addEventListener("scroll", updateDecay);
+
+window.addEventListener("resize", updateDecay);
+
+updateDecay();
+
+
+// ================================================
+// 13. REVEAL ARCHIVE ROWS WHILE SCROLLING
+// ================================================
+
+// Each data line appears as the visitor reaches it.
+
+const archiveRows =
+    document.querySelectorAll(".archive-row");
+
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+
+        function(entries) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    // Stop watching a row after it has appeared.
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.1
+        }
+
+    );
+
+
+    archiveRows.forEach(function(row) {
+
+        observer.observe(row);
+
+    });
+
+} else {
+
+    // Show all rows if the browser doesn't support IntersectionObserver.
+
+    archiveRows.forEach(function(row) {
+
+        row.classList.add("visible");
+
+    });
+
+}
+
+
+// ================================================
+// 14. RETURN TO THE EXPERIMENT
+// ================================================
+
+function returnToExperiment() {
+
+    // Keep all collected information.
+    // Simply return to the main page.
+
+    window.location.href = "main.html";
+
+}
+
+
+// ================================================
+// 15. END THE EXPERIMENT
+// ================================================
+
+function endExperiment() {
+
+    // Ask for confirmation before deleting the saved information.
+
+    const confirmation = confirm(
+
+        "Are you sure you want to end the experiment?\n\n" +
+
+        "Your recorded answers, predictions and interactions " +
+
+        "will be deleted from this browser."
+
+    );
+
+
+    if (!confirmation) {
+
+        return;
+
+    }
+
+
+    // Remove only the experiment's saved information.
+
+    const keysToClear = [
+
+        "experimentAnswers",
+
+        "experimentPrediction",
+
+        "predictionResponse",
+
+        "selectedAdCategory",
+
+        "adInteractions",
+
+        "experimentTestChoice",
+
+        "experimentTestOption",
+
+        "profilePortraitIndex",
+
+        "profilePassion",
+
+        "profileSecondaryPassion"
+
+    ];
+
+
+    keysToClear.forEach(function(key) {
+
+        localStorage.removeItem(key);
+
+    });
+
+
+    // Return to the introduction page.
+
+    window.location.replace("index.html");
+
+}
+
+
+</script>
+
+</body>
+
+</html>

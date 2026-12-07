@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Main Hub | The Prediction Experiment</title>
+
+    <!-- Shared stylesheet used by the other pages. -->
+    <link rel="stylesheet" href="design.css">
+</head>
+
+<body>
+
+<!-- Main navigation menu for moving between the different parts of the experiment. -->
+<header>
+    <a class="logo" href="main.html">THE PREDICTION EXPERIMENT</a>
+
+    <span class="page-name">Main</span>
+
+    <details class="menu">
+        <summary>☰ MENU</summary>
+
+        <nav>
+            <a href="main.html">Main</a>
+            <a href="prediction.html">Prediction</a>
+            <a href="advertisement.html">Advertisements</a>
+            <a href="datacycle.html">Data cycle</a>
+            <a href="predictanswer.html">Predict Answers</a>
+            <a href="benefits.html">Who benefits?</a>
+            <a href="report.html">Final report</a>
+        </nav>
+    </details>
+</header>
+
+
+<main class="profile-page">
+
+    <!-- =========================================
+         PAGE INTRODUCTION
+    ========================================== -->
+
+    <div class="page-heading">
+
+        <p class="eyebrow">04 / MAIN</p>
+
+        <h1>YOUR <span class="purple">DIGITAL</span> PROFILE</h1>
+
+        <p class="page-lead">
+            A profile assembled from the information collected
+            throughout this experiment.
+        </p>
+
+    </div>
+
+
+    <section class="profile-dashboard">
+
+        <!-- LEFT SIDE: PROFILE ATTRIBUTES -->
+
+        <div class="dashboard-attributes">
+
+            <p class="dashboard-label">
+                01 / ANALYSIS
+            </p>
+
+            <h2>PROFILE ATTRIBUTES</h2>
+
+            <!-- The JavaScript adds a profile description based on the answers. -->
+            <p id="profileDescription">
+                Analysing recorded information...
+            </p>
+
+            <!-- The main and secondary interests appear here as tags. -->
+            <div id="profileTags"></div>
+
+            <div class="profile-details">
+
+                <p class="dashboard-label">
+                    02 / RECORDED DATA
+                </p>
+
+                <h3>YOUR RECORDED ANSWERS</h3>
+
+                <!-- All questionnaire answers are added here by JavaScript. -->
+                <div id="profileAnswers"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: PORTRAIT AND NAVIGATION -->
+
+        <div class="dashboard-right">
+
+            <div class="dashboard-portrait">
+
+                <p class="dashboard-label">
+                    PROFILE PORTRAIT
+                </p>
+
+                <div class="profile-portrait">
+
+                    <img
+                        id="profilePortrait"
+                        src="images/default.jpg"
+                        alt="Generated digital profile portrait">
+
+                </div>
+
+                <p class="portrait-label">
+                    PROFILE CHOSEN
+                </p>
+
+                <h2 id="profileName">YOUR PROFILE</h2>
+
+                <p class="portrait-caption">
+                    Profile chosen based on your recorded answers.
+                </p>
+
+            </div>
+
+
+            <!-- Links to the other sections of the experiment. -->
+            <div class="dashboard-navigation">
+
+                <p class="dashboard-label">03 / EXPERIMENT</p>
+
+                <h2>EXPLORE THE RESULTS</h2>
+
+                <nav class="dashboard-links">
+
+                    <a href="prediction.html">
+                        <span>01</span> PREDICTION
+                    </a>
+
+                    <a href="advertisement.html">
+                        <span>02</span> ADVERTISEMENTS
+                    </a>
+
+                    <a href="datacycle.html">
+                        <span>03</span> DATA CYCLE
+                    </a>
+
+                    <a href="predictanswer.html">
+                        <span>04</span> PREDICTED ANSWERS
+                    </a>
+
+                    <a href="benefits.html">
+                        <span>05</span> WHO BENEFITS?
+                    </a>
+
+                    <a href="report.html">
+                        <span>06</span> FINAL REPORT
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         ORIGINAL DATA TREE
+    ========================================== -->
+
+    <div class="data-tree-link">
+
+        <a href="confirmquiz.html">
+            VIEW ORIGINAL DATA TREE
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- Footer with the website title and project information. -->
+<footer>
+    <span>THE PREDICTION EXPERIMENT</span>
+    <span>Tasha Pakita Kanzi | CART 211</span>
+</footer>
+
+
+<script>
+
+/*
+    This script uses the answers saved during the questionnaire to
+    build a digital profile. First, it reads the saved answers and
+    gives points to three different interests: gaming, art, and
+    exploration. The highest scores determine the main and secondary
+    interests. Those results are then used to create a description,
+    display observations and answer details, and choose a matching
+    portrait. The profile information is also saved in localStorage
+    so other pages in the experiment can use it.
+*/
+
+
+// ================================================
+// 1. LOAD THE QUESTIONNAIRE ANSWERS
+// ================================================
+
+// Get the answers saved on the quiz page.
+// The empty object is used if nothing has been saved or the data cannot be read.
+let savedAnswers = {};
+
+try {
+
+    savedAnswers =
+        JSON.parse(localStorage.getItem("experimentAnswers")) || {};
+
+} catch (error) {
+
+    savedAnswers = {};
+
+}
+
+
+// ================================================
+// 2. QUESTION LABELS
+// ================================================
+
+// These labels are used when displaying the answers on the profile page.
+// The names on the left match the question names from the questionnaire.
+
+const questionLabels = {
+
+    phoneTime: "Daily phone usage",
+
+    morningRoutine: "Morning routine",
+
+    onlineActivity: "Most common online activity",
+
+    waitingHabit: "What you do while waiting",
+
+    discovery: "How you discover new content",
+
+    interestingContent: "What you do with interesting content",
+
+    content: "Preferred content",
+
+    clothingChoice: "How you choose clothing",
+
+    clickRate: "Interaction frequency",
+
+    musicHabit: "What you imagine while listening to music",
+
+    watchChoice: "Content preference",
+
+    freeAfternoon: "How you spend a free afternoon",
+
+    shopping: "Shopping habits",
+
+    objectCuriosity: "What attracts your curiosity",
+
+    influence: "Influence of recommendations",
+
+    phoneOrganization: "Phone organization",
+
+    advertisement: "Advertisement behaviour",
+
+    newPlace: "What interests you in a new place",
+
+    influenceLevel: "Awareness of recommendations",
+
+    nightRoutine: "Night routine"
+
+};
+
+
+// ================================================
+// 3. PROFILE INTEREST CATEGORIES
+// ================================================
+
+// The three possible profile interests and their display names.
+const passions = {
+
+    gaming: {
+        name: "GAMING"
+    },
+
+    art: {
+        name: "ART"
+    },
+
+    exploration: {
+        name: "EXPLORATION"
+    }
+
+};
+
+
+// Each interest starts with zero points.
+const scores = {
+
+    gaming: 0,
+
+    art: 0,
+
+    exploration: 0
+
+};
+
+
+// This function adds points to the selected interest.
+function addPassionPoints(category, points) {
+
+    scores[category] += points;
+
+}
+
+
+// ================================================
+// 4. GAMING SIGNALS
+// ================================================
+
+// Certain answers give more points to the gaming profile.
+// The points are different depending on how strongly an answer relates to gaming.
+
+if (savedAnswers.onlineActivity === "Gaming") {
+    addPassionPoints("gaming", 5);
+}
+
+if (savedAnswers.content === "Entertainment") {
+    addPassionPoints("gaming", 2);
+}
+
+if (savedAnswers.waitingHabit === "Play a game on my phone") {
+    addPassionPoints("gaming", 3);
+}
+
+if (savedAnswers.watchChoice === "What I already like") {
+    addPassionPoints("gaming", 1);
+}
+
+if (savedAnswers.freeAfternoon === "Playing something") {
+    addPassionPoints("gaming", 5);
+}
+
+if (savedAnswers.phoneOrganization === "Lots of entertainment apps") {
+    addPassionPoints("gaming", 2);
+}
+
+if (savedAnswers.musicHabit === "Imagine scenes or stories") {
+    addPassionPoints("gaming", 1);
+}
+
+if (savedAnswers.nightRoutine === "Play a game") {
+    addPassionPoints("gaming", 3);
+}
+
+
+// ================================================
+// 5. ART AND DESIGN SIGNALS
+// ================================================
+
+// These answers add points to the art profile.
+
+if (savedAnswers.content === "Art and design") {
+    addPassionPoints("art", 5);
+}
+
+if (savedAnswers.onlineActivity === "Watching videos") {
+    addPassionPoints("art", 1);
+}
+
+if (savedAnswers.waitingHabit === "Scroll through images or videos") {
+    addPassionPoints("art", 2);
+}
+
+if (savedAnswers.interestingContent === "Save it for later") {
+    addPassionPoints("art", 1);
+}
+
+if (savedAnswers.clothingChoice === "Based on colours and combinations") {
+    addPassionPoints("art", 3);
+}
+
+if (savedAnswers.clothingChoice === "Based on my mood") {
+    addPassionPoints("art", 2);
+}
+
+if (savedAnswers.musicHabit === "Imagine scenes or stories") {
+    addPassionPoints("art", 2);
+}
+
+if (savedAnswers.objectCuriosity === "How it looks") {
+    addPassionPoints("art", 2);
+}
+
+if (savedAnswers.objectCuriosity === "Its colours and details") {
+    addPassionPoints("art", 4);
+}
+
+if (savedAnswers.newPlace === "The architecture and design") {
+    addPassionPoints("art", 4);
+}
+
+
+// ================================================
+// 6. EXPLORATION SIGNALS
+// ================================================
+
+// These answers add points to the exploration profile.
+
+if (savedAnswers.onlineActivity === "Research and learning") {
+    addPassionPoints("exploration", 3);
+}
+
+if (savedAnswers.onlineActivity === "Social media") {
+    addPassionPoints("exploration", 1);
+}
+
+if (savedAnswers.morningRoutine === "Look outside or check the weather") {
+    addPassionPoints("exploration", 2);
+}
+
+if (savedAnswers.discovery === "Exploring myself") {
+    addPassionPoints("exploration", 4);
+}
+
+if (savedAnswers.discovery === "Search engines") {
+    addPassionPoints("exploration", 2);
+}
+
+if (savedAnswers.discovery === "Friends") {
+    addPassionPoints("exploration", 1);
+}
+
+if (savedAnswers.discovery === "Recommendations") {
+    addPassionPoints("exploration", 1);
+}
+
+if (savedAnswers.waitingHabit === "Observe what's happening around me") {
+    addPassionPoints("exploration", 3);
+}
+
+if (savedAnswers.waitingHabit === "Read something") {
+    addPassionPoints("exploration", 2);
+}
+
+if (savedAnswers.interestingContent === "Look for more information") {
+    addPassionPoints("exploration", 3);
+}
+
+if (savedAnswers.interestingContent === "Try it myself") {
+    addPassionPoints("exploration", 2);
+}
+
+if (savedAnswers.interestingContent === "Share it with someone") {
+    addPassionPoints("exploration", 1);
+}
+
+if (savedAnswers.freeAfternoon === "Going somewhere new") {
+    addPassionPoints("exploration", 5);
+}
+
+if (savedAnswers.freeAfternoon === "Exploring something online") {
+    addPassionPoints("exploration", 3);
+}
+
+if (savedAnswers.objectCuriosity === "Where it might have come from") {
+    addPassionPoints("exploration", 4);
+}
+
+if (savedAnswers.objectCuriosity === "What it could be used for") {
+    addPassionPoints("exploration", 2);
+}
+
+if (savedAnswers.objectCuriosity === "How it works") {
+    addPassionPoints("exploration", 2);
+}
+
+if (savedAnswers.newPlace === "The people and atmosphere") {
+    addPassionPoints("exploration", 4);
+}
+
+if (savedAnswers.newPlace === "The shops and things to discover") {
+    addPassionPoints("exploration", 3);
+}
+
+if (savedAnswers.newPlace === "The surrounding nature") {
+    addPassionPoints("exploration", 4);
+}
+
+if (savedAnswers.nightRoutine === "Browse interesting things") {
+    addPassionPoints("exploration", 2);
+}
+
+if (savedAnswers.nightRoutine === "Think about or plan tomorrow") {
+    addPassionPoints("exploration", 1);
+}
+
+
+// ================================================
+// 7. FIND THE PRIMARY AND SECONDARY INTERESTS
+// ================================================
+
+// Sort the three interests from the highest score to the lowest.
+const sortedPassions = Object.keys(scores).sort(function(a, b) {
+
+    return scores[b] - scores[a];
+
+});
+
+
+// The first interest has the highest score, and the second one comes next.
+const primaryPassion = sortedPassions[0];
+
+const secondaryPassion = sortedPassions[1];
+
+
+// Save both results so the other pages can use them.
+localStorage.setItem("profilePassion", primaryPassion);
+
+localStorage.setItem("profileSecondaryPassion", secondaryPassion);
+
+
+// ================================================
+// 8. PROFILE DESCRIPTIONS
+// ================================================
+
+// Each interest has its own description.
+// The main and secondary descriptions are combined later.
+
+const primaryDescriptions = {
+
+    gaming:
+        "A lot of your answers point toward gaming and interactive entertainment. You seem to enjoy activities where you can take part, explore different worlds, and get involved rather than just watch.",
+
+    art:
+        "Your answers show a clear interest in art, design, and visual details. You seem to pay attention to things like colours, appearance, and the way different elements come together.",
+
+    exploration:
+        "You seem to be someone who enjoys discovering new things. Your answers point toward curiosity, exploring unfamiliar places, and finding out more about the things that catch your attention."
+
+};
+
+
+const secondaryDescriptions = {
+
+    gaming:
+        "Gaming also seems to be something you enjoy, even if it isn't your main interest.",
+
+    art:
+        "There are also a few signs of an interest in art and visual creativity.",
+
+    exploration:
+        "You also seem to have a curious side and an interest in discovering new things."
+
+};
+
+
+// ================================================
+// 9. ADDITIONAL BEHAVIOURAL OBSERVATIONS
+// ================================================
+
+// These observations are added when certain answers match.
+// They give the profile a little more detail than just the three interests.
+
+let observations = [];
+
+
+if (savedAnswers.phoneTime === "More than 6 hours") {
+
+    observations.push(
+        "You spend quite a bit of time on your phone during the day."
+    );
+
+}
+
+if (savedAnswers.phoneTime === "Less than 2 hours") {
+
+    observations.push(
+        "You don't seem to spend that much time on your phone every day."
+    );
+
+}
+
+if (savedAnswers.morningRoutine === "Check my phone") {
+
+    observations.push(
+        "Checking your phone seems to be part of your morning routine."
+    );
+
+}
+
+if (savedAnswers.discovery === "Recommendations") {
+
+    observations.push(
+        "You often come across new content through recommendations."
+    );
+
+}
+
+if (savedAnswers.interestingContent === "Look for more information") {
+
+    observations.push(
+        "When something catches your interest, you like to find out more about it."
+    );
+
+}
+
+if (savedAnswers.freeAfternoon === "Going somewhere new") {
+
+    observations.push(
+        "You seem to enjoy going somewhere new when you have free time."
+    );
+
+}
+
+if (savedAnswers.objectCuriosity === "How it works") {
+
+    observations.push(
+        "You seem interested in understanding how things work."
+    );
+
+}
+
+if (savedAnswers.influenceLevel === "Yes, a lot") {
+
+    observations.push(
+        "You are quite aware that recommendations can influence your choices."
+    );
+
+}
+
+
+// ================================================
+// 10. DISPLAY PROFILE DESCRIPTION
+// ================================================
+
+// Find the HTML elements where the profile name and description will appear.
+const profileDescription =
+    document.getElementById("profileDescription");
+
+const profileName =
+    document.getElementById("profileName");
+
+
+// The profile name is based on the highest scoring interest.
+profileName.textContent =
+    "THE " + passions[primaryPassion].name + " PROFILE";
+
+
+// Combine the descriptions of the main and secondary interests.
+let descriptionText =
+    primaryDescriptions[primaryPassion] + " " +
+    secondaryDescriptions[secondaryPassion];
+
+
+// Select up to three observations to add more detail to the description.
+if (observations.length > 0) {
+
+    const selectedObservations = [
+
+        observations[0],
+
+        observations[Math.floor(observations.length / 2)],
+
+        observations[observations.length - 1]
+
+    ];
+
+
+    // Remove repeated observations in case the same one was selected twice.
+    const uniqueObservations =
+        [...new Set(selectedObservations)];
+
+
+    descriptionText += " " + uniqueObservations.join(" ");
+
+}
+
+
+// Add a reminder that the profile is only an interpretation of the answers.
+descriptionText +=
+    " Of course, this is only an interpretation based on a few answers. It doesn't necessarily represent everything about you.";
+
+
+profileDescription.textContent = descriptionText;
+
+
+// ================================================
+// 11. DISPLAY PROFILE TAGS
+// ================================================
+
+// Add two tags showing the main and secondary interests.
+const profileTags =
+    document.getElementById("profileTags");
+
+
+const primaryTag = document.createElement("span");
+
+primaryTag.className = "tag";
+
+primaryTag.textContent =
+    "Primary interest: " + passions[primaryPassion].name;
+
+
+const secondaryTag = document.createElement("span");
+
+secondaryTag.className = "tag";
+
+secondaryTag.textContent =
+    "Secondary interest: " + passions[secondaryPassion].name;
+
+
+// Add both tags to the profile page.
+profileTags.appendChild(primaryTag);
+
+profileTags.appendChild(secondaryTag);
+
+
+// ================================================
+// 12. DISPLAY THE RECORDED QUESTIONNAIRE ANSWERS
+// ================================================
+
+// Find the container where all the original answers will be displayed.
+const profileAnswers =
+    document.getElementById("profileAnswers");
+
+
+// Go through each saved answer and create a small block for it.
+Object.entries(savedAnswers).forEach(function(entry) {
+
+    const key = entry[0];
+
+    const value = entry[1];
+
+
+    if (value) {
+
+        const answerBlock = document.createElement("div");
+
+        answerBlock.className = "profile-answer";
+
+
+        // Use the question label instead of showing the internal question name.
+        const question = document.createElement("strong");
+
+        question.textContent =
+            questionLabels[key] || key;
+
+
+        // Display the answer selected in the questionnaire.
+        const answer = document.createElement("p");
+
+        answer.textContent = value;
+
+
+        // Put the question and its answer inside the same block.
+        answerBlock.appendChild(question);
+
+        answerBlock.appendChild(answer);
+
+        profileAnswers.appendChild(answerBlock);
+
+    }
+
+});
+
+
+// ================================================
+// 13. SELECT THE DIGITAL PORTRAIT
+// ================================================
+
+// Each portrait represents a combination of visual representation and interest.
+// The file order is important because the index is used to choose the right image.
+
+const portraitFiles = [
+
+    "portrait-black-feminine-gaming.jpg",
+    "portrait-black-feminine-art.jpg",
+    "portrait-black-feminine-exploration.jpg",
+
+    "portrait-black-masculine-gaming.jpg",
+    "portrait-black-masculine-art.jpg",
+    "portrait-black-masculine-exploration.jpg",
+
+    "portrait-white-feminine-gaming.jpg",
+    "portrait-white-feminine-art.jpg",
+    "portrait-white-feminine-exploration.jpg",
+
+    "portrait-white-masculine-gaming.jpg",
+    "portrait-white-masculine-art.jpg",
+    "portrait-white-masculine-exploration.jpg",
+
+    "portrait-asian-feminine-gaming.jpg",
+    "portrait-asian-feminine-art.jpg",
+    "portrait-asian-feminine-exploration.jpg",
+
+    "portrait-asian-masculine-gaming.jpg",
+    "portrait-asian-masculine-art.jpg",
+    "portrait-asian-masculine-exploration.jpg",
+
+    "portrait-latino-feminine-gaming.jpg",
+    "portrait-latino-feminine-art.jpg",
+    "portrait-latino-feminine-exploration.jpg",
+
+    "portrait-latino-masculine-gaming.jpg",
+    "portrait-latino-masculine-art.jpg",
+    "portrait-latino-masculine-exploration.jpg"
+
+];
+
+
+// Each interest has a position within its group of three portraits.
+const passionIndex = {
+
+    gaming: 0,
+
+    art: 1,
+
+    exploration: 2
+
+};
+
+
+// The representation choice is saved so it stays the same when the page is reopened.
+
+let representationStart =
+    localStorage.getItem("profileRepresentationStart");
+
+let presentationOffset =
+    localStorage.getItem("profilePresentationOffset");
+
+
+// Choose a representation group the first time the profile is created.
+// If a choice was already saved, use that one instead.
+if (representationStart === null) {
+
+    representationStart =
+        Math.floor(Math.random() * 4) * 6;
+
+    localStorage.setItem(
+        "profileRepresentationStart",
+        representationStart
+    );
+
+} else {
+
+    representationStart = Number(representationStart);
+
+}
+
+
+// Choose between the two portrait variations within the selected group.
+if (presentationOffset === null) {
+
+    presentationOffset =
+        Math.random() < 0.5 ? 0 : 3;
+
+    localStorage.setItem(
+        "profilePresentationOffset",
+        presentationOffset
+    );
+
+} else {
+
+    presentationOffset = Number(presentationOffset);
+
+}
+
+
+// Combine the representation choice with the main interest
+// to find the correct portrait in the list.
+const selectedPortraitIndex =
+    representationStart +
+    presentationOffset +
+    passionIndex[primaryPassion];
+
+
+// Save the selected portrait index for use by other pages.
+localStorage.setItem(
+    "profilePortraitIndex",
+    selectedPortraitIndex
+);
+
+
+// Find the image element and load the selected portrait.
+const profilePortrait =
+    document.getElementById("profilePortrait");
+
+
+if (profilePortrait) {
+
+    const portraitPath =
+        "images/" + portraitFiles[selectedPortraitIndex];
+
+
+    // If the selected image cannot be found, use the default image instead.
+    profilePortrait.onerror = function() {
+
+        console.error(
+            "Could not load profile portrait:",
+            portraitPath
+        );
+
+        profilePortrait.onerror = null;
+
+        profilePortrait.src = "images/default.jpg";
+
+    };
+
+
+    profilePortrait.src = portraitPath;
+
+}
+
+</script>
+
+</body>
+</html>

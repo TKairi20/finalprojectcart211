@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advertisements</title>
+    <link rel="stylesheet" href="design.css">
+
+    <style>
+
+        /* The video thumbnails act as buttons to open each advertisement. */
+        .advisual {
+            width: 100%;
+            min-height: 190px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            letter-spacing: 2px;
+            transition: transform 0.25s, filter 0.25s;
+        }
+
+        .advisual:hover {
+            transform: scale(1.02);
+            filter: brightness(1.2);
+        }
+
+        /* YouTube thumbnails fill the whole button. */
+        .advisual img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .advisual:hover img {
+            transform: scale(1.04);
+        }
+
+        /* A dark layer makes the thumbnails a little less bright. */
+        .advisual::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        /* Each category has its own background if a thumbnail cannot load. */
+        .gaming {
+            background: linear-gradient(135deg, #15113d, #5940a8, #151d47);
+        }
+
+        .art {
+            background: linear-gradient(135deg, #542b64, #d16b9c, #302b70);
+        }
+
+        .technology {
+            background: linear-gradient(135deg, #092c4c, #168caa, #152a62);
+        }
+
+        .travel {
+            background: linear-gradient(135deg, #174c5a, #58a69a, #263b69);
+        }
+
+        .education {
+            background: linear-gradient(135deg, #26316a, #477ac2, #5b4b91);
+        }
+
+        .fashion {
+            background: linear-gradient(135deg, #512747, #b45b82, #392c64);
+        }
+
+        /* This overlay covers the page while a video is playing. */
+        .video-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: rgba(3, 5, 18, 0.96);
+        }
+
+        .video-overlay.active {
+            display: flex;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 1100px;
+            position: relative;
+        }
+
+        .video-container iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            border-radius: 10px;
+            background: #000;
+        }
+
+        .close-video {
+            position: absolute;
+            top: -48px;
+            right: 0;
+            padding: 9px 15px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 5px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .close-video:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        /* Adjust the video overlay for smaller screens. */
+        @media (max-width: 600px) {
+
+            .video-overlay {
+                padding: 12px;
+            }
+
+            .video-container iframe {
+                border-radius: 5px;
+            }
+
+            .close-video {
+                top: -45px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="main.html">THE PREDICTION EXPERIMENT</a>
+    <span class="page-name">Advertisements</span>
+
+    <details class="menu">
+        <summary>☰ MENU</summary>
+        <nav>
+            <a href="main.html">Main</a>
+            <a href="prediction.html">Prediction</a>
+            <a href="advertisement.html">Advertisements</a>
+            <a href="datacycle.html">Data cycle</a>
+            <a href="predictanswer.html">Predict Answers</a>
+            <a href="benefits.html">Who benefits?</a>
+            <a href="report.html">Final report</a>
+        </nav>
+    </details>
+</header>
+
+
+<main>
+
+    <p class="eyebrow">06 / Advertisements</p>
+
+    <h1>PAGE TO TARGET<br>
+        <span class="accent">YOUR ATTENTION</span>
+    </h1>
+
+    <!-- JavaScript creates and displays the advertisement cards here. -->
+    <div class="ads" id="advertisementFeed">
+
+    </div>
+
+    <div class="actions">
+
+        <a class="btn alt" href="main.html">BACK TO MAIN</a>
+
+    </div>
+
+</main>
+
+
+<footer>
+    <span>THE PREDICTION EXPERIMENT</span>
+    <span>Tasha Pakita Kanzi | CART 211</span>
+</footer>
+
+
+<!-- The video opens in this overlay instead of taking the visitor to another page. -->
+<div
+    class="video-overlay"
+    id="videoOverlay"
+    onclick="closeVideo(event)"
+>
+
+    <div class="video-container">
+
+        <button
+            class="close-video"
+            type="button"
+            onclick="closeVideo()">
+            CLOSE ✕
+        </button>
+
+        <div id="videoPlayer"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/*
+    This script creates the advertisement feed and controls the videos.
+    The first time the page opens, it takes two videos from each category
+    and mixes them together. When someone clicks on an advertisement,
+    the selected category is saved in localStorage and the feed changes
+    to show more videos from that same category. The video itself opens
+    in an overlay, so the visitor can watch it without leaving the page.
+    The script also saves each category interaction for the rest of the
+    experiment to use.
+*/
+
+
+// --------------------------------------------------
+// 1. ADVERTISEMENT DATABASE
+// --------------------------------------------------
+
+// Each category has 12 YouTube video IDs.
+// The first video in each category is the existing video.
+// The other IDs are used for the rest of the feed.
+
+const adCategories = [
+
+    {
+        name: "Gaming",
+        style: "gaming",
+        videos: [
+            "K783SDTBKmg",
+            "cWBwFhUv1-8",
+            "SeBLSds3cEc",
+            "KIP2_LJdi0I",
+            "T4Eh0M-Sh_g",
+            "m1kfCGjOaSw",
+            "rz1B4B2yBZY",
+            "j6eNaiftiWE",
+            "cjpHzLYHkwA",
+            "QnDzJ9KzuV4",
+            "64b_TFFnZa4",
+            "8PgxEQuFp2c"
+        ]
+    },
+
+    {
+        name: "Art and design",
+        style: "art",
+        videos: [
+            "6Fp9KofWq9I",
+            "A92_B_mnO-I",
+            "G9EFXT2r1PU",
+            "Kr_N3Tl2WTM",
+            "FfSnJdpFBb8",
+            "4VH-ysZICvo",
+            "UH7NFTPb8NU",
+            "b-S_mYxrlyo",
+            "RGSN4S5jn4o",
+            "BTivh4vCHdg",
+            "oogqTPgO0-c",
+            "O1Dm5cy7X1E"
+        ]
+    },
+
+    {
+        name: "Technology",
+        style: "technology",
+        videos: [
+            "oYmU8Av_e84",
+            "uf1MFX-wkmg",
+            "3vq9p00T08I",
+            "kLdaIxDM-_Y",
+            "wAmbDCJocJM",
+            "TLfZ5Sb1EGw",
+            "ha92_hfK9Po",
+            "ErwS24cBZPc",
+            "OcIfbobRSbw",
+            "kQjpwcxY2-8",
+            "3WpzNmY35S4",
+            "-7e6g11BJc0"
+        ]
+    },
+
+    {
+        name: "Travel",
+        style: "travel",
+        videos: [
+            "S1d2kUfTvo0",
+            "vk5lhLgJLFY",
+            "sV5MwVYQwS8",
+            "xsioCtVgWkQ",
+            "rwCwC-7ioZ0",
+            "bQ-D_PMNMrc",
+            "C6671CL5fFg",
+            "fFaUfQTyT7Q",
+            "uZjSPSuYY7c",
+            "XYctgI2NJBM",
+            "dCC2xWiQuFM",
+            "HqGsT6VM8Vg"
+        ]
+    },
+
+    {
+        name: "Education",
+        style: "education",
+        videos: [
+            "qUfVSh4eaDE",
+            "yo63r2hfi_s",
+            "Y93JR_vYtug",
+            "JwC-Qx1lJso",
+            "b5ykNZl9mTQ",
+            "WoT5gmCYCYY",
+            "rkEOrVaBKIU",
+            "tlRhEPnF9gQ",
+            "0bh3HP51rJs",
+            "c_W4DCSOcSo",
+            "nUeg_8_L0Bk",
+            "IUcX1I9zys8"
+        ]
+    },
+
+    {
+        name: "Fashion",
+        style: "fashion",
+        videos: [
+            "pwVJizpCuDQ",
+            "lhlD5IMVcNo",
+            "gvo5JSGtfoo",
+            "_UZ7hzR3Gd8",
+            "5HPPywo7ukA",
+            "75nNqaNOYrs",
+            "RRv5udKGG68",
+            "MVXN85TJabg",
+            "c81uh2Bw5LU",
+            "JLpKktJPE7k",
+            "uXlWYZ022zU",
+            "L_03hWOOgXU"
+        ]
+    }
+
+];
+
+
+// --------------------------------------------------
+// 2. GET IMPORTANT HTML ELEMENTS
+// --------------------------------------------------
+
+// Keep references to these elements so the functions can update them.
+
+const videoOverlay = document.getElementById("videoOverlay");
+
+const videoPlayer = document.getElementById("videoPlayer");
+
+const advertisementFeed = document.getElementById("advertisementFeed");
+
+
+// --------------------------------------------------
+// 3. CREATE AN ADVERTISEMENT CARD
+// --------------------------------------------------
+
+function createAdCard(category, videoID, number) {
+
+    // Each advertisement is placed inside its own article.
+    const card = document.createElement("article");
+
+    card.className = "ad";
+
+    card.dataset.category = category.name;
+
+
+    // The thumbnail is also the button that opens the video.
+    const button = document.createElement("button");
+
+    button.className = "advisual " + category.style;
+
+    button.type = "button";
+
+    button.dataset.category = category.name;
+
+    button.dataset.video = videoID;
+
+
+    // Give the button a name for screen readers.
+    button.setAttribute(
+        "aria-label",
+        "Play " + category.name + " advertisement " + number
+    );
+
+
+    // Check if there is a valid video ID before loading its thumbnail.
+    const isPlaceholder =
+        !videoID || videoID.startsWith("REPLACE_WITH");
+
+
+    if (isPlaceholder) {
+
+        // Use the category background instead of showing a broken image.
+        button.classList.add("placeholder");
+
+    } else {
+
+        // YouTube provides a thumbnail using the video's ID.
+        const image = document.createElement("img");
+
+        image.src =
+            "https://img.youtube.com/vi/" +
+            videoID +
+            "/hqdefault.jpg";
+
+        image.alt = "";
+
+        // Hide the image if YouTube cannot find its thumbnail.
+        image.onerror = function() {
+            this.style.display = "none";
+        };
+
+        button.appendChild(image);
+
+    }
+
+
+    // When the thumbnail is clicked, play its video.
+    button.addEventListener("click", function() {
+        playAd(button);
+    });
+
+
+    // Add the button to the card before returning it.
+    card.appendChild(button);
+
+    return card;
+
+}
+
+
+// --------------------------------------------------
+// 4. DISPLAY THE ADVERTISEMENT FEED
+// --------------------------------------------------
+
+function renderFeed() {
+
+    // Check if a category was saved during an earlier visit.
+    const selectedCategory =
+        localStorage.getItem("selectedAdCategory");
+
+
+    // Remove the previous cards before creating the new feed.
+    advertisementFeed.innerHTML = "";
+
+
+    // Find the category that matches the saved choice.
+    const selected = adCategories.find(function(category) {
+        return category.name === selectedCategory;
+    });
+
+
+    if (selected) {
+
+        // PERSONALIZED FEED
+        //
+        // If a category was already selected, display all 12
+        // videos from that category instead of mixing categories.
+
+        selected.videos.forEach(function(videoID, index) {
+
+            const card = createAdCard(
+                selected,
+                videoID,
+                index + 1
+            );
+
+            advertisementFeed.appendChild(card);
+
+        });
+
+
+    } else {
+
+        // INITIAL FEED
+        //
+        // Start with two videos from every category.
+        // This gives the visitor a mix of different advertisements.
+
+        let initialAds = [];
+
+        adCategories.forEach(function(category) {
+
+            for (let i = 0; i < 2; i++) {
+
+                initialAds.push({
+                    category: category,
+                    videoID: category.videos[i],
+                    number: i + 1
+                });
+
+            }
+
+        });
+
+
+        // Mix the order so the categories don't appear in groups.
+        // Each item is swapped with another randomly chosen item.
+
+        for (let i = initialAds.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [initialAds[i], initialAds[j]] =
+                [initialAds[j], initialAds[i]];
+
+        }
+
+
+        // Create a card for each advertisement in the mixed list.
+        initialAds.forEach(function(ad) {
+
+            const card = createAdCard(
+                ad.category,
+                ad.videoID,
+                ad.number
+            );
+
+            advertisementFeed.appendChild(card);
+
+        });
+
+    }
+
+}
+
+
+// --------------------------------------------------
+// 5. PLAY AN ADVERTISEMENT
+// --------------------------------------------------
+
+function playAd(button) {
+
+    // Get the category and video ID from the clicked button.
+    const category = button.dataset.category;
+
+    const videoID = button.dataset.video;
+
+
+    // Don't try to open a video if it is only a placeholder.
+    if (!videoID || videoID.startsWith("REPLACE_WITH")) {
+
+        return;
+
+    }
+
+
+    // Remember which category was selected.
+    // This is what allows the feed to show more videos from that category.
+    localStorage.setItem("selectedAdCategory", category);
+
+
+    // Load the previous interaction history.
+    let adInteractions = [];
+
+    try {
+
+        adInteractions =
+            JSON.parse(localStorage.getItem("adInteractions")) || [];
+
+    } catch (error) {
+
+        adInteractions = [];
+
+    }
+
+
+    // Add this click to the history and save the updated list.
+    adInteractions.push(category);
+
+    localStorage.setItem(
+        "adInteractions",
+        JSON.stringify(adInteractions)
+    );
+
+
+    // Update the feed right away, without needing to reload the page.
+    renderFeed();
+
+
+    // Clear the previous player before creating the new video.
+    videoPlayer.innerHTML = "";
+
+    const iframe = document.createElement("iframe");
+
+    iframe.src =
+        "https://www.youtube-nocookie.com/embed/" +
+        encodeURIComponent(videoID) +
+        "?autoplay=1&rel=0";
+
+    iframe.title = "Advertisement video";
+
+    iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+    iframe.allowFullscreen = true;
+
+    iframe.loading = "lazy";
+
+
+    videoPlayer.appendChild(iframe);
+
+
+    // Show the overlay and stop the page from scrolling behind it.
+    videoOverlay.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+// --------------------------------------------------
+// 6. CLOSE THE VIDEO
+// --------------------------------------------------
+
+function closeVideo(event) {
+
+    // Only close when the dark background itself is clicked.
+    // Clicking inside the video area should not close the overlay.
+    if (event && event.target !== videoOverlay) {
+        return;
+    }
+
+    videoOverlay.classList.remove("active");
+
+    // Removing the iframe also stops the video from playing.
+    videoPlayer.innerHTML = "";
+
+    document.body.style.overflow = "";
+
+}
+
+
+// --------------------------------------------------
+// 7. CLOSE THE VIDEO WITH ESCAPE
+// --------------------------------------------------
+
+// This lets the visitor close the overlay using the keyboard too.
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeVideo();
+    }
+
+});
+
+
+// --------------------------------------------------
+// 8. LOAD THE FEED
+// --------------------------------------------------
+
+// Create the first set of advertisements when the page opens.
+renderFeed();
+
+</script>
+
+</body>
+</html>
